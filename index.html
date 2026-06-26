@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800&family=STIX+Two+Text:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&display=swap" rel="stylesheet">
+<meta name="ext-resource-dependency" content="assets/pack-green-purple.webp">
+<meta name="ext-resource-dependency" content="assets/pack-white-heather.webp">
+<meta name="ext-resource-dependency" content="assets/hands-seedling.webp">
+<meta name="ext-resource-dependency" content="assets/hands-soil.webp">
+<meta name="ext-resource-dependency" content="assets/nursery-trays.webp">
+<meta name="ext-resource-dependency" content="assets/greenhouse.webp">
+<meta name="ext-resource-dependency" content="assets/greenhouse-wide.webp">
+<meta name="ext-resource-dependency" content="assets/tractor-aerial.webp">
+<meta name="ext-resource-dependency" content="assets/tractor-rear.webp">
+<meta name="ext-resource-dependency" content="assets/peat-plugs.webp">
+<meta name="ext-resource-dependency" content="assets/seeds-pouring.webp">
+<meta name="ext-resource-dependency" content="assets/bag-white.webp">
+<style>
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:#F0ECE6; color:#2B201C; font-family:'League Spartan',sans-serif; -webkit-font-smoothing:antialiased; }
+  ::selection{ background:#7A4070; color:#fff; }
+  @keyframes kb{ 0%{ transform:scale(1.04) translateY(0); } 100%{ transform:scale(1.14) translateY(-1.5%); } }
+  @keyframes fadeUp{ 0%{ opacity:0; transform:translateY(18px); } 100%{ opacity:1; transform:translateY(0); } }
+  @keyframes ringPulse{ 0%,100%{ opacity:.35; } 50%{ opacity:.6; } }
+  @keyframes heroReveal{ from{ opacity:0; transform:translateY(30px) scale(.95); } to{ opacity:1; transform:translateY(0) scale(1); } }
+  @keyframes heroGlow{ from{ opacity:0; } to{ opacity:1; } }
+  @keyframes bagIn{ from{ opacity:0; transform:translateY(34px); } to{ opacity:1; transform:translateY(0); } }
+  @keyframes floatB{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-14px); } }
+  @keyframes foliageIn{ from{ opacity:0; transform:scale(.42) translateY(16%); } to{ opacity:.97; transform:scale(1) translateY(0); } }
+  @keyframes riseIn{ from{ opacity:0; transform:translateY(22px); } to{ opacity:1; transform:translateY(0); } }
+  @keyframes growV{ from{ transform:scaleY(0); } to{ transform:scaleY(1); } }
+  @keyframes growH{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
+  @keyframes growStem{ from{ transform:scaleY(0); } to{ transform:scaleY(1); } }
+  @keyframes swayP{ 0%,100%{ transform:rotate(-2.4deg); } 50%{ transform:rotate(2.4deg); } }
+  @keyframes leafPop{ 0%{ transform:scale(0); } 100%{ transform:scale(1); } }
+</style>
+</helmet>
+<template id="__bundler_thumbnail"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="#211712"/><circle cx="50" cy="50" r="26" fill="none" stroke="#9E6790" stroke-width="2.2"/><path d="M50 66 L50 40" stroke="#F0ECE6" stroke-width="2.4" stroke-linecap="round"/><path d="M50 50 C42 47 38 42 37 36 C45 37 49 42 50 50 Z" fill="#8B9665"/><path d="M50 46 C58 43 62 38 63 32 C55 33 51 38 50 46 Z" fill="#8B9665"/><circle cx="50" cy="36" r="2.4" fill="#C065A0"/></svg></template>
+<div style="min-height:100vh; background:#F0ECE6; overflow-x:clip;">
+
+  <!-- ============ NAV ============ -->
+  <header style="{{ navStyle }}">
+    <div style="max-width:1280px; margin:0 auto; padding:0 clamp(18px,4vw,40px); height:72px; display:flex; align-items:center; justify-content:space-between; gap:20px;">
+      <a onClick="{{ goHome }}" style="cursor:pointer; font-size:31px; line-height:1; display:inline-flex;">
+        <dc-import name="Logo" tone="{{ navLogoTone }}" hint-size="180px,54px"></dc-import>
+      </a>
+      <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+        <nav style="display:flex; align-items:center; gap:clamp(16px,2.4vw,34px);">
+          <a onClick="{{ goHome }}" style="cursor:pointer; font-size:14px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:{{ navColor }}; padding-bottom:3px; border-bottom:2px solid {{ pHome }};">Home</a>
+          <a onClick="{{ goProducts }}" style="cursor:pointer; font-size:14px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:{{ navColor }}; padding-bottom:3px; border-bottom:2px solid {{ pProducts }};">Products</a>
+          <a onClick="{{ goShop }}" style="cursor:pointer; font-size:14px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:{{ navColor }}; padding-bottom:3px; border-bottom:2px solid {{ pShop }};">Shop</a>
+          <a onClick="{{ goTrade }}" style="cursor:pointer; font-size:14px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:{{ navColor }}; padding-bottom:3px; border-bottom:2px solid {{ pTrade }};">Trade</a>
+          <a onClick="{{ goContact }}" style="cursor:pointer; font-size:14px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:{{ navColor }}; padding-bottom:3px; border-bottom:2px solid {{ pContact }};">Contact</a>
+          <a onClick="{{ goTrade }}" style="cursor:pointer; font-size:13px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; color:#fff; background:#7A4070; padding:10px 18px; border-radius:2px;" style-hover="background:#653560;">Trade Enquiry</a>
+          <a onClick="{{ noop }}" title="Account" style="cursor:pointer; display:inline-flex; align-items:center; color:{{ navColor }};"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"></circle><path d="M5 20a7 7 0 0 1 14 0"></path></svg></a>
+          <a onClick="{{ toggleCart }}" title="Basket" style="cursor:pointer; position:relative; display:inline-flex; align-items:center; color:{{ navColor }};">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"></path><path d="M6 6 5 3H2"></path><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle></svg>
+            <sc-if value="{{ hasCart }}" hint-placeholder-val="{{ false }}"><span style="position:absolute; top:-8px; right:-10px; background:#6D774E; color:#fff; font-size:11px; font-weight:700; min-width:18px; height:18px; padding:0 4px; border-radius:9px; display:grid; place-items:center;">{{ cartCount }}</span></sc-if>
+          </a>
+        </nav>
+      </sc-if>
+      <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex; align-items:center; gap:18px;">
+          <a onClick="{{ noop }}" title="Account" style="cursor:pointer; display:inline-flex; align-items:center; color:{{ navColor }};"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"></circle><path d="M5 20a7 7 0 0 1 14 0"></path></svg></a>
+          <a onClick="{{ toggleCart }}" style="cursor:pointer; position:relative; display:inline-flex; color:{{ navColor }};">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"></path><path d="M6 6 5 3H2"></path><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle></svg>
+            <sc-if value="{{ hasCart }}" hint-placeholder-val="{{ false }}"><span style="position:absolute; top:-8px; right:-10px; background:#6D774E; color:#fff; font-size:11px; font-weight:700; min-width:18px; height:18px; padding:0 4px; border-radius:9px; display:grid; place-items:center;">{{ cartCount }}</span></sc-if>
+          </a>
+          <a onClick="{{ toggleMenu }}" style="cursor:pointer; display:inline-flex; color:{{ navColor }};">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+          </a>
+        </div>
+      </sc-if>
+    </div>
+  </header>
+
+  <!-- mobile menu -->
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed; inset:0; z-index:60; background:rgba(20,15,12,.45);" onClick="{{ toggleMenu }}"></div>
+    <div style="position:fixed; top:0; right:0; bottom:0; width:min(82vw,340px); z-index:61; background:#F0ECE6; padding:28px 26px; display:flex; flex-direction:column; gap:6px; box-shadow:-12px 0 40px rgba(20,15,12,.2); animation:fadeUp .25s ease;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:22px;">
+        <span style="font-size:22px;"><dc-import name="Logo" tone="dark" hint-size="130px,40px"></dc-import></span>
+        <a onClick="{{ toggleMenu }}" style="cursor:pointer;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B201C" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+      </div>
+      <a onClick="{{ goHome }}" style="cursor:pointer; font-size:17px; font-weight:600; padding:14px 0; border-bottom:1px solid #CDC7C2; color:#2B201C;">Home</a>
+      <a onClick="{{ goProducts }}" style="cursor:pointer; font-size:17px; font-weight:600; padding:14px 0; border-bottom:1px solid #CDC7C2; color:#2B201C;">Products</a>
+      <a onClick="{{ goShop }}" style="cursor:pointer; font-size:17px; font-weight:600; padding:14px 0; border-bottom:1px solid #CDC7C2; color:#2B201C;">Shop</a>
+      <a onClick="{{ goTrade }}" style="cursor:pointer; font-size:17px; font-weight:600; padding:14px 0; border-bottom:1px solid #CDC7C2; color:#2B201C;">Trade</a>
+      <a onClick="{{ goContact }}" style="cursor:pointer; font-size:17px; font-weight:600; padding:14px 0; border-bottom:1px solid #CDC7C2; color:#2B201C;">Contact</a>
+      <a onClick="{{ noop }}" style="cursor:pointer; display:flex; align-items:center; gap:10px; font-size:17px; font-weight:600; padding:14px 0; border-bottom:1px solid #CDC7C2; color:#2B201C;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"></circle><path d="M5 20a7 7 0 0 1 14 0"></path></svg>Log in</a>
+      <a onClick="{{ goTrade }}" style="cursor:pointer; margin-top:18px; text-align:center; font-size:14px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#fff; background:#7A4070; padding:14px; border-radius:2px;">Trade Enquiry</a>
+    </div>
+  </sc-if>
+
+  <!-- cart drawer -->
+  <sc-if value="{{ cartOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed; inset:0; z-index:70; background:rgba(20,15,12,.45);" onClick="{{ toggleCart }}"></div>
+    <aside style="position:fixed; top:0; right:0; bottom:0; width:min(92vw,420px); z-index:71; background:#F0ECE6; display:flex; flex-direction:column; box-shadow:-12px 0 40px rgba(20,15,12,.25); animation:fadeUp .25s ease;">
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:22px 26px; border-bottom:1px solid #CDC7C2;">
+        <span style="font-family:'STIX Two Text',serif; font-size:21px; font-weight:700;">Your Basket</span>
+        <a onClick="{{ toggleCart }}" style="cursor:pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B201C" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+      </div>
+      <div style="flex:1; overflow-y:auto; padding:18px 26px;">
+        <sc-if value="{{ checkoutDone }}" hint-placeholder-val="{{ false }}">
+          <div style="text-align:center; padding:40px 8px;">
+            <div style="width:60px; height:60px; border-radius:50%; background:#6D774E; display:grid; place-items:center; margin:0 auto 18px;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"></path></svg></div>
+            <h3 style="font-family:'STIX Two Text',serif; font-size:23px; margin:0 0 8px;">Order placed</h3>
+            <p style="font-size:14px; color:#514934; line-height:1.6; margin:0;">Thank you. A confirmation has been sent to your inbox. This is a concept demo — no payment was taken.</p>
+          </div>
+        </sc-if>
+        <sc-if value="{{ cartEmpty }}" hint-placeholder-val="{{ true }}">
+          <div style="text-align:center; padding:46px 8px; color:#514934;">
+            <p style="font-size:15px; line-height:1.6; margin:0 0 20px;">Your basket is empty.</p>
+            <a onClick="{{ goShop }}" style="cursor:pointer; display:inline-block; font-size:13px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#fff; background:#7A4070; padding:12px 22px; border-radius:2px;">Browse the shop</a>
+          </div>
+        </sc-if>
+        <sc-for list="{{ cart }}" as="item" hint-placeholder-count="0">
+          <div style="display:flex; gap:14px; padding:14px 0; border-bottom:1px solid #CDC7C2;">
+            <div style="width:64px; height:64px; border-radius:3px; background-size:cover; background-position:center; flex:none; background-image:url({{ item.img }}); border-top:3px solid {{ item.color }};"></div>
+            <div style="flex:1; min-width:0;">
+              <div style="font-weight:700; font-size:14px;">{{ item.name }}</div>
+              <div style="font-size:12px; color:#514934; margin:2px 0 8px;">{{ item.size }} · {{ item.price }}</div>
+              <div style="display:flex; align-items:center; gap:10px;">
+                <button onClick="{{ item.dec }}" style="width:26px; height:26px; border:1px solid #CDC7C2; background:#fff; border-radius:2px; cursor:pointer; font-size:16px; line-height:1; color:#2B201C;">−</button>
+                <span style="font-size:14px; font-weight:600; min-width:16px; text-align:center;">{{ item.qty }}</span>
+                <button onClick="{{ item.inc }}" style="width:26px; height:26px; border:1px solid #CDC7C2; background:#fff; border-radius:2px; cursor:pointer; font-size:16px; line-height:1; color:#2B201C;">+</button>
+                <a onClick="{{ item.remove }}" style="cursor:pointer; margin-left:auto; font-size:12px; color:#7A4070; text-decoration:underline;">Remove</a>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <sc-if value="{{ hasCart }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:20px 26px; border-top:1px solid #CDC7C2; background:#E7E1D8;">
+          <div style="display:flex; justify-content:space-between; font-size:15px; margin-bottom:4px;"><span style="color:#514934;">Subtotal</span><span style="font-weight:700;">£{{ cartTotal }}</span></div>
+          <div style="font-size:12px; color:#514934; margin-bottom:16px;">Free UK mainland delivery on orders over £40.</div>
+          <a onClick="{{ checkout }}" data-fill="#7A4070" style="cursor:pointer; display:flex; align-items:center; justify-content:center; line-height:1; font-size:14px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#fff; background:#2B201C; padding:16px; border-radius:2px; transition:transform .25s ease, box-shadow .3s ease, letter-spacing .25s ease;" style-hover="transform:translateY(-2px); box-shadow:0 12px 26px rgba(43,32,28,.3); letter-spacing:.08em;" style-active="transform:translateY(0) scale(.99);">Checkout</a>
+        </div>
+      </sc-if>
+    </aside>
+  </sc-if>
+
+  <!-- ============ PAGE: HOME ============ -->
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+  <main data-screen-label="Home">
+
+    <!-- HERO variant: field -->
+    <sc-if value="{{ heroField }}" hint-placeholder-val="{{ true }}">
+    <section style="position:relative; min-height:100vh; display:flex; align-items:flex-end; overflow:hidden; background:#150f0a;">
+      <video id="heroVideo" preload="auto" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#150f0a; opacity:0; transition:opacity .7s ease; filter:saturate(.74) contrast(1.05) brightness(.8);">
+        <source src="assets/hero.mp4#t=0.6" type="video/mp4">
+      </video>
+      <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(21,15,10,.55) 0%, rgba(21,15,10,.22) 36%, rgba(21,15,10,.86) 100%);"></div>
+      <div style="position:absolute; inset:0; mix-blend-mode:soft-light; background:linear-gradient(120deg, rgba(122,64,112,.5), rgba(109,119,78,.4));"></div>
+      <div style="position:absolute; inset:0; background:radial-gradient(125% 85% at 50% 35%, transparent 52%, rgba(15,10,7,.6) 100%);"></div>
+      <div style="position:absolute; right:max(4vw, calc(50vw - 610px)); bottom:clamp(10px,6vh,80px); z-index:1; pointer-events:none; width:min(52vh,440px); height:min(52vh,440px); border-radius:50%; background:radial-gradient(circle, rgba(240,236,230,.2), transparent 65%); opacity:0; animation:heroGlow 1.6s ease 6.2s both;"></div>
+      <img src="assets/bag-green.webp" alt="RePeat Nutrient-Rich Soil 20L bag" style="position:absolute; right:max(3vw, calc(50vw - 600px)); bottom:clamp(20px,6vh,72px); z-index:2; pointer-events:none; height:min(62vh,520px); width:auto; max-width:42vw; object-fit:contain; filter:drop-shadow(0 30px 60px rgba(0,0,0,.55)); opacity:0; transform:translateY(30px) scale(.95); animation:heroReveal 1.3s cubic-bezier(.16,.84,.44,1) 6.5s both;">
+      <div style="position:absolute; inset:0; pointer-events:none;">
+        <div style="position:absolute; left:63%; top:0; bottom:0; width:1px; background:rgba(255,255,255,.13); transform-origin:top; animation:growV 1.7s cubic-bezier(.16,.84,.44,1) .35s both;"></div>
+        <div style="position:absolute; top:64%; left:0; right:0; height:1px; background:rgba(255,255,255,.13); transform-origin:left; animation:growH 1.9s cubic-bezier(.16,.84,.44,1) .55s both;"></div>
+      </div>
+      <div style="position:relative; width:100%; max-width:1280px; margin:0 auto; padding:0 clamp(20px,5vw,48px) clamp(80px,13vh,150px); display:flex; flex-direction:column; gap:34px;">
+        <div style="max-width:760px;">
+          <div style="font-family:'STIX Two Text',serif; font-size:clamp(60px,9vw,120px); line-height:.4; color:rgba(255,255,255,.55); height:.5em;">&ldquo;</div>
+          <h1 style="font-family:'STIX Two Text',serif; font-weight:700; text-transform:uppercase; color:#fff; font-size:clamp(44px,8vw,104px); line-height:.96; letter-spacing:0.005em; margin:0; text-wrap:balance; animation:riseIn 1s cubic-bezier(.2,.7,.3,1) .15s both;">The Evolution<br>of Peat</h1>
+          <p style="font-family:'League Spartan',sans-serif; font-weight:500; color:rgba(255,255,255,.9); font-size:clamp(15px,1.7vw,20px); letter-spacing:.01em; margin:22px 0 0; max-width:540px; animation:riseIn 1s cubic-bezier(.2,.7,.3,1) .32s both;">Nutrient-rich soil solutions. British-grown. Regenerative by design.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:14px; margin-top:34px; animation:riseIn 1s cubic-bezier(.2,.7,.3,1) .5s both;">
+            <a onClick="{{ goShop }}" data-fill="#9E6790" style="cursor:pointer; display:inline-flex; align-items:center; justify-content:center; line-height:1; font-size:14px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#fff; background:#7A4070; padding:17px 30px; border-radius:2px; transition:transform .25s cubic-bezier(.2,.7,.3,1), box-shadow .3s ease, background .25s ease, letter-spacing .25s ease;" style-hover="background:#653560; transform:translateY(-3px); box-shadow:0 14px 30px rgba(122,64,112,.45); letter-spacing:.09em;" style-active="transform:translateY(-1px) scale(.98);">Shop Now</a>
+            <a onClick="{{ goTrade }}" data-fill="#7A4070" style="cursor:pointer; display:inline-flex; align-items:center; justify-content:center; line-height:1; font-size:14px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#fff; background:transparent; border:1.5px solid rgba(255,255,255,.75); padding:16px 30px; border-radius:2px; transition:transform .25s cubic-bezier(.2,.7,.3,1), box-shadow .3s ease, background .25s ease, border-color .25s ease;" style-hover="background:rgba(255,255,255,.14); transform:translateY(-3px); border-color:#fff;" style-active="transform:translateY(-1px) scale(.98);">Trade Enquiries</a>
+          </div>
+        </div>
+        <div style="display:flex; gap:20px; align-items:center; padding-top:8px; border-top:1px solid rgba(255,255,255,.14); width:fit-content; padding-right:10px;">
+          <span onMouseEnter="{{ medOnHeather }}" onMouseLeave="{{ medOff }}" style="font-size:42px; cursor:pointer; display:inline-flex; transform:{{ medHeatherScale }}; transition:transform .45s cubic-bezier(.2,.7,.3,1);"><dc-import name="Medallion" family="heather" on-dark="{{ true }}" tint="{{ medHeatherColor }}" size="42" hint-size="42px,42px"></dc-import></span>
+          <span onMouseEnter="{{ medOnRhodo }}" onMouseLeave="{{ medOff }}" style="font-size:42px; cursor:pointer; display:inline-flex; transform:{{ medRhodoScale }}; transition:transform .45s cubic-bezier(.2,.7,.3,1);"><dc-import name="Medallion" family="rhodo" on-dark="{{ true }}" tint="{{ medRhodoColor }}" size="42" hint-size="42px,42px"></dc-import></span>
+          <span onMouseEnter="{{ medOnBracken }}" onMouseLeave="{{ medOff }}" style="font-size:42px; cursor:pointer; display:inline-flex; transform:{{ medBrackenScale }}; transition:transform .45s cubic-bezier(.2,.7,.3,1);"><dc-import name="Medallion" family="bracken" on-dark="{{ true }}" tint="{{ medBrackenColor }}" size="42" hint-size="42px,42px"></dc-import></span>
+          <span style="font-family:'League Spartan',sans-serif; font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,255,255,.7); margin-left:6px;">Heather · Rhododendrons · Bracken</span>
+        </div>
+      </div>
+    </section>
+    </sc-if>
+
+    <!-- HERO variant: editorial -->
+    <sc-if value="{{ heroEditorial }}" hint-placeholder-val="{{ false }}">
+    <section style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr)); min-height:100vh; padding-top:72px;">
+      <div style="background:#F0ECE6; display:flex; flex-direction:column; justify-content:center; padding:clamp(40px,6vw,90px) clamp(28px,5vw,72px);">
+        <div style="font-family:'League Spartan',sans-serif; font-size:12px; letter-spacing:.26em; text-transform:uppercase; color:#7A4070; font-weight:700; margin-bottom:22px;">Peat-free growing media · Made in the UK</div>
+        <h1 style="font-family:'STIX Two Text',serif; font-weight:700; font-size:clamp(46px,6vw,86px); line-height:.98; margin:0; color:#2B201C; text-wrap:balance;">The evolution<br>of <span style="font-style:italic; color:#6D774E;">peat.</span></h1>
+        <p style="font-size:clamp(15px,1.6vw,18px); line-height:1.65; color:#514934; max-width:460px; margin:26px 0 0;">Nutrient-rich soil solutions built on advanced biodigesting technology, circular systems and British-grown resources — for healthy plants and a thriving planet.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:14px; margin-top:34px; animation:riseIn 1s cubic-bezier(.2,.7,.3,1) .5s both;">
+          <a onClick="{{ goShop }}" data-fill="#9E6790" style="cursor:pointer; display:inline-flex; align-items:center; justify-content:center; line-height:1; font-size:14px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#fff; background:#7A4070; padding:17px 30px; border-radius:2px; transition:transform .25s cubic-bezier(.2,.7,.3,1), box-shadow .3s ease, background .25s ease, letter-spacing .25s ease;" style-hover="background:#653560; transform:translateY(-3px); box-shadow:0 14px 30px rgba(122,64,112,.45); letter-spacing:.09em;" style-active="transform:translateY(-1px) scale(.98);">Shop Now</a>
+          <a onClick="{{ goTrade }}" style="cursor:pointer; font-size:14px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#2B201C; background:transparent; border:1.5px solid #2B201C; padding:16px 30px; border-radius:2px;" style-hover="background:#2B201C; color:#fff;">Trade Enquiries</a>
+        </div>
+      </div>
+      <div style="position:relative; min-height:46vh; background-image:url(assets/hands-soil.webp); background-size:cover; background-position:center;">
+        <div style="position:absolute; inset:0; background:linear-gradient(180deg,rgba(24,17,13,.15),rgba(24,17,13,.35));"></div>
+      </div>
+    </section>
+    </sc-if>
+
+    <!-- BRAND STORY -->
+    <section style="background:#F0ECE6; border-top:1px solid #CDC7C2; padding:clamp(64px,9vh,120px) clamp(20px,5vw,48px);">
+      <div style="max-width:1180px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr)); gap:clamp(40px,6vw,80px); align-items:center;">
+        <div>
+          <div data-reveal="line" style="height:1px; background:#2B201C; width:64px; margin-bottom:38px; transform-origin:left; transform:scaleX(0);"></div>
+          <div style="font-family:'STIX Two Text',serif; font-size:64px; line-height:1; color:#6D774E; margin:0 0 2px;">&ldquo;</div>
+          <h2 style="font-family:'STIX Two Text',serif; font-style:italic; font-weight:400; color:#6D774E; font-size:clamp(34px,4.6vw,56px); line-height:1.05; margin:-8px 0 30px;">Redefining the future of growing</h2>
+          <p style="font-size:clamp(15px,1.4vw,17px); line-height:1.75; color:#514934; margin:0 0 22px; max-width:560px;">The future of growing cannot rely on the materials of the past. RePeat Soil Solutions has been created to redefine the role of peat within modern horticulture and agriculture. Using advanced biodigesting technology, natural organic materials are transformed into nutrient-rich soil solutions that deliver exceptional growing performance while supporting a more sustainable future.</p>
+          <p style="font-size:clamp(15px,1.4vw,17px); line-height:1.75; color:#514934; margin:0 0 28px; max-width:560px;">As peat usage continues to decline through environmental regulation and supply challenges, RePeat offers a regenerative alternative — one built on circular systems, British-grown resources and forward-thinking innovation. This is not simply a replacement for peat.</p>
+          <p style="font-family:'STIX Two Text',serif; font-style:italic; font-weight:700; font-size:clamp(20px,2.4vw,28px); color:#2B201C; margin:0;">It&rsquo;s the evolution of it.</p>
+        </div>
+        <div style="position:relative; min-height:clamp(420px,42vw,520px); border-radius:18px; overflow:hidden; box-shadow:0 26px 60px rgba(43,32,28,.20);">
+          <div style="position:absolute; inset:0; background-image:url(assets/seeds-pouring.webp); background-size:cover; background-position:center;"></div>
+          <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(240,236,230,0) 55%, rgba(240,236,230,.5) 100%);"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT SHOWCASE -->
+    <section style="position:relative; overflow:hidden; background:linear-gradient(155deg,#211712 0%,#2f231c 55%,#3d2f27 100%); padding:clamp(56px,8vh,108px) clamp(20px,5vw,48px);">
+      <div style="position:absolute; inset:0; background:radial-gradient(75% 65% at 78% 38%, rgba(122,64,112,.4), transparent 62%);"></div>
+      <div style="position:absolute; inset:0; background:radial-gradient(60% 50% at 18% 80%, rgba(109,119,78,.28), transparent 60%);"></div>
+      <div data-reveal="line-v" style="position:absolute; left:6%; top:8%; bottom:8%; width:1px; background:rgba(240,236,230,.2); transform-origin:top; transform:scaleY(0); z-index:1; pointer-events:none;"></div>
+      <div data-reveal="line" style="position:absolute; left:6%; top:8%; width:clamp(80px,12vw,200px); height:1px; background:rgba(240,236,230,.2); transform-origin:left; transform:scaleX(0); z-index:1; pointer-events:none;"></div>
+      <div style="position:relative; max-width:1180px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:clamp(32px,5vw,72px); align-items:center;">
+        <div style="display:flex; justify-content:center; align-items:flex-end; position:relative; min-height:min(70vh,580px);">
+          <div style="position:absolute; width:min(60vh,480px); height:min(60vh,480px); border-radius:50%; background:radial-gradient(circle, rgba(240,236,230,.18), transparent 66%); bottom:0; left:50%; transform:translateX(-50%); z-index:0;"></div>
+          <img src="assets/foliage.webp" alt="" aria-hidden="true" data-reveal="foliage" style="position:absolute; left:0; right:0; margin:0 auto; bottom:0; width:min(104%,590px); object-fit:contain; z-index:1; pointer-events:none; opacity:0; transform:scale(.5); transform-origin:bottom center; filter:drop-shadow(0 22px 30px rgba(0,0,0,.45));">
+          <img src="assets/bag-green.webp" alt="RePeat Nutrient-Rich Soil 20L bag" data-reveal="bag" style="position:relative; z-index:2; height:min(70vh,600px); max-width:100%; object-fit:contain; margin-bottom:-7%; filter:drop-shadow(0 42px 70px rgba(0,0,0,.6)); opacity:0;">
+        </div>
+        <div>
+          <div style="font-family:'League Spartan',sans-serif; font-size:12px; letter-spacing:.26em; text-transform:uppercase; color:#C7A6BE; font-weight:700; margin-bottom:18px;">Nutrient-rich soil · 20 litres</div>
+          <h2 style="font-family:'STIX Two Text',serif; font-weight:700; font-size:clamp(32px,4.4vw,56px); line-height:1.02; color:#F0ECE6; margin:0 0 20px;">Performance you can<br><span style="font-style:italic; color:#C7A6BE;">hold in your hands</span></h2>
+          <p style="font-size:clamp(15px,1.5vw,17px); line-height:1.7; color:#C0B09F; margin:0 0 30px; max-width:440px;">Every bag is biodigested, British-grown and balanced for vigorous, healthy growth — peat-free, by design. For healthy plants. For a thriving planet.</p>
+          <div style="display:flex; flex-direction:column; gap:14px; margin-bottom:34px; max-width:430px;">
+            <div style="display:flex; align-items:center; gap:14px;"><span style="width:38px; height:38px; border-radius:50%; border:1px solid rgba(199,166,190,.5); display:grid; place-items:center; flex:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C7A6BE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c5-2 8-6 8-12V5l-8-2-8 2v4c0 6 3 10 8 12z"></path></svg></span><span style="color:#F0ECE6; font-size:15px;">Peat-free &amp; sustainable by design</span></div>
+            <div style="display:flex; align-items:center; gap:14px;"><span style="width:38px; height:38px; border-radius:50%; border:1px solid rgba(199,166,190,.5); display:grid; place-items:center; flex:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C7A6BE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.5-5.8L20 8M20 4v4h-4M20 12a8 8 0 0 1-13.5 5.8L4 16M4 20v-4h4"></path></svg></span><span style="color:#F0ECE6; font-size:15px;">Regenerative — supports soil &amp; biodiversity</span></div>
+            <div style="display:flex; align-items:center; gap:14px;"><span style="width:38px; height:38px; border-radius:50%; border:1px solid rgba(199,166,190,.5); display:grid; place-items:center; flex:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C7A6BE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 3 5 6 5 9a5 5 0 0 1-10 0c0-3 2-6 5-9zM12 12v9"></path></svg></span><span style="color:#F0ECE6; font-size:15px;">Nutrient-rich for strong, vibrant growth</span></div>
+          </div>
+          <a onClick="{{ goShop }}" data-fill="#7A4070" data-fill-text="#FFFFFF" style="cursor:pointer; display:inline-flex; align-items:center; gap:10px; font-size:14px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#211712; background:#F0ECE6; padding:16px 30px; border-radius:2px; transition:background .25s ease, transform .25s ease;" style-hover="transform:translateY(-2px);">Shop the range <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT FAMILY TEASERS -->
+    <section style="background:#E7E1D8; padding:clamp(64px,9vh,110px) clamp(20px,5vw,48px);">
+      <div style="max-width:1180px; margin:0 auto;">
+        <div style="text-align:center; margin-bottom:54px;">
+          <div style="font-family:'League Spartan',sans-serif; font-size:12px; letter-spacing:.26em; text-transform:uppercase; color:#7A4070; font-weight:700; margin-bottom:14px;">Three growing families</div>
+          <h2 style="font-family:'STIX Two Text',serif; font-weight:700; font-size:clamp(30px,4vw,48px); margin:0; color:#2B201C;">One technology, grown three ways</h2>
+          <div data-reveal="line" style="height:2px; width:64px; background:#7A4070; margin:20px auto 0; transform-origin:center; transform:scaleX(0);"></div>
+        </div>
+        <div data-reveal="rise" style="opacity:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:26px;">
+          <!-- heather card -->
+          <div style="background:#F0ECE6; border-radius:6px; overflow:hidden; box-shadow:0 10px 30px rgba(43,32,28,.07); display:flex; flex-direction:column; transition:transform .45s cubic-bezier(.2,.7,.3,1), box-shadow .45s ease;" style-hover="transform:translateY(-6px); box-shadow:0 22px 48px rgba(43,32,28,.14);">
+            <div style="background:#7A4070; height:74px; position:relative;"></div>
+            <div style="padding:0 28px 30px; margin-top:-37px; display:flex; flex-direction:column; align-items:flex-start;">
+              <span style="font-size:74px;"><dc-import name="Medallion" family="heather" size="74" hint-size="74px,74px"></dc-import></span>
+              <h3 style="font-family:'STIX Two Text',serif; font-size:26px; font-weight:700; margin:18px 0 10px; color:#2B201C;">Heather</h3>
+              <p style="font-size:14.5px; line-height:1.65; color:#514934; margin:0 0 22px;">Our flagship blend for everyday gardens — compost, potting and raised-bed mixes for healthy, vigorous growth.</p>
+              <a onClick="{{ goProducts }}" style="cursor:pointer; margin-top:auto; font-size:13px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#7A4070; display:inline-flex; align-items:center; gap:8px;">View range <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+            </div>
+          </div>
+          <!-- rhodo card -->
+          <div style="background:#F0ECE6; border-radius:6px; overflow:hidden; box-shadow:0 10px 30px rgba(43,32,28,.07); display:flex; flex-direction:column; transition:transform .45s cubic-bezier(.2,.7,.3,1), box-shadow .45s ease;" style-hover="transform:translateY(-6px); box-shadow:0 22px 48px rgba(43,32,28,.14);">
+            <div style="background:#A84080; height:74px;"></div>
+            <div style="padding:0 28px 30px; margin-top:-37px; display:flex; flex-direction:column; align-items:flex-start;">
+              <span style="font-size:74px;"><dc-import name="Medallion" family="rhodo" size="74" hint-size="74px,74px"></dc-import></span>
+              <h3 style="font-family:'STIX Two Text',serif; font-size:26px; font-weight:700; margin:18px 0 10px; color:#2B201C;">Rhododendrons</h3>
+              <p style="font-size:14.5px; line-height:1.65; color:#514934; margin:0 0 22px;">An ericaceous-friendly family engineered for acid-loving plants and specialist propagation. Lorem ipsum dolor sit amet.</p>
+              <a onClick="{{ goProducts }}" style="cursor:pointer; margin-top:auto; font-size:13px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#A84080; display:inline-flex; align-items:center; gap:8px;">View range <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+            </div>
+          </div>
+          <!-- bracken card -->
+          <div style="background:#F0ECE6; border-radius:6px; overflow:hidden; box-shadow:0 10px 30px rgba(43,32,28,.07); display:flex; flex-direction:column; transition:transform .45s cubic-bezier(.2,.7,.3,1), box-shadow .45s ease;" style-hover="transform:translateY(-6px); box-shadow:0 22px 48px rgba(43,32,28,.14);">
+            <div style="background:#6D774E; height:74px;"></div>
+            <div style="padding:0 28px 30px; margin-top:-37px; display:flex; flex-direction:column; align-items:flex-start;">
+              <span style="font-size:74px;"><dc-import name="Medallion" family="bracken" size="74" hint-size="74px,74px"></dc-import></span>
+              <h3 style="font-family:'STIX Two Text',serif; font-size:26px; font-weight:700; margin:18px 0 10px; color:#2B201C;">Bracken</h3>
+              <p style="font-size:14.5px; line-height:1.65; color:#514934; margin:0 0 22px;">Field-scale soil improvers, pellets and blends for agriculture and land management. Lorem ipsum dolor sit amet consectetur.</p>
+              <a onClick="{{ goProducts }}" style="cursor:pointer; margin-top:auto; font-size:13px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#6D774E; display:inline-flex; align-items:center; gap:8px;">View range <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST BAR -->
+    <section style="background:#2B201C; padding:clamp(36px,5vh,52px) clamp(20px,5vw,48px);">
+      <div style="max-width:1080px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:18px; align-items:center;">
+        <div style="display:flex; align-items:center; gap:16px; justify-content:center;">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#C0B09F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c5-2 8-6 8-12V5l-8-2-8 2v4c0 6 3 10 8 12z"></path><path d="M12 12c0-3 1.5-5 4-6M12 12c0-2-1-3.5-3-4.5"></path></svg>
+          <span style="color:#F0ECE6; font-size:15px; font-weight:600; letter-spacing:.02em;">Peat-Free by Design</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:16px; justify-content:center; border-left:1px solid rgba(240,236,230,.16); border-right:1px solid rgba(240,236,230,.16);">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#C0B09F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.5-5.8L20 8"></path><path d="M20 4v4h-4"></path><path d="M20 12a8 8 0 0 1-13.5 5.8L4 16"></path><path d="M4 20v-4h4"></path></svg>
+          <span style="color:#F0ECE6; font-size:15px; font-weight:600; letter-spacing:.02em;">Regenerative Technology</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:16px; justify-content:center;">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#C0B09F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 3 5 6 5 9a5 5 0 0 1-10 0c0-3 2-6 5-9z"></path><path d="M12 12v9"></path></svg>
+          <span style="color:#F0ECE6; font-size:15px; font-weight:600; letter-spacing:.02em;">Made in the UK</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- DUAL PATH B2C / B2B -->
+    <section style="background:#F0ECE6; padding:clamp(64px,9vh,110px) clamp(20px,5vw,48px);">
+      <div style="max-width:1180px; margin:0 auto;">
+        <div style="text-align:center; margin-bottom:48px;">
+          <h2 style="font-family:'STIX Two Text',serif; font-weight:700; font-size:clamp(30px,4vw,48px); margin:0; color:#2B201C;">Two ways to grow with us</h2>
+          <div data-reveal="line" style="height:2px; width:64px; background:#7A4070; margin:20px auto 0; transform-origin:center; transform:scaleX(0);"></div>
+        </div>
+        <div data-reveal="rise" style="opacity:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:26px;">
+          <div style="position:relative; border-radius:8px; overflow:hidden; min-height:340px; display:flex; flex-direction:column; justify-content:flex-end; padding:38px;">
+            <div style="position:absolute; inset:0; background-image:url(assets/hands-seedling.webp); background-size:cover; background-position:center; filter:saturate(.7) brightness(.92) contrast(1.02);"></div>
+            <div style="position:absolute; inset:0; background:linear-gradient(180deg,rgba(24,17,13,.15),rgba(24,17,13,.78));"></div>
+            <div style="position:relative;">
+              <div style="font-family:'League Spartan',sans-serif; font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:rgba(255,255,255,.8); font-weight:700; margin-bottom:12px;">For home gardeners</div>
+              <h3 style="font-family:'STIX Two Text',serif; font-size:clamp(26px,3vw,36px); color:#fff; margin:0 0 12px;">Order online</h3>
+              <p style="color:rgba(255,255,255,.88); font-size:15px; line-height:1.6; margin:0 0 22px; max-width:380px;">Peat-free compost, potting and raised-bed mixes delivered to your door.</p>
+              <a onClick="{{ goShop }}" data-fill="#7A4070" data-fill-text="#FFFFFF" style="cursor:pointer; display:inline-flex; align-items:center; gap:9px; font-size:14px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#2B201C; background:#fff; padding:14px 26px; border-radius:2px; transition:transform .25s ease;" style-hover="transform:translateY(-3px);">Shop the range <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+            </div>
+          </div>
+          <div style="position:relative; border-radius:8px; overflow:hidden; min-height:340px; display:flex; flex-direction:column; justify-content:flex-end; padding:38px;">
+            <div style="position:absolute; inset:0; background-image:url(assets/tractor-rear.webp); background-size:cover; background-position:center; filter:saturate(.82) brightness(.9);"></div>
+            <div style="position:absolute; inset:0; background:linear-gradient(180deg,rgba(21,15,10,.25),rgba(58,32,53,.82));"></div>
+            <div style="position:relative;">
+              <div style="font-family:'League Spartan',sans-serif; font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:rgba(255,255,255,.85); font-weight:700; margin-bottom:12px;">For trade &amp; commercial</div>
+              <h3 style="font-family:'STIX Two Text',serif; font-size:clamp(26px,3vw,36px); color:#fff; margin:0 0 12px;">Talk to our team</h3>
+              <p style="color:rgba(255,255,255,.9); font-size:15px; line-height:1.6; margin:0 0 22px; max-width:380px;">Volume supply for nurseries, glasshouses and agriculture. Call us or send an enquiry.</p>
+              <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+                <a onClick="{{ goTrade }}" data-fill="#7A4070" data-fill-text="#FFFFFF" style="cursor:pointer; display:inline-flex; align-items:center; gap:9px; font-size:14px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#7A4070; background:#fff; padding:14px 26px; border-radius:2px; transition:transform .25s ease;" style-hover="transform:translateY(-3px);">Trade enquiries <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+                <a href="tel:+441573555142" style="display:inline-flex; align-items:center; gap:8px; font-size:15px; font-weight:600; color:#fff; text-decoration:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg>01573 555 142</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  </sc-if>
+
+  <!-- ============ PAGE: PRODUCTS ============ -->
+  <sc-if value="{{ isProducts }}" hint-placeholder-val="{{ false }}">
+  <main data-screen-label="Products" style="padding-top:72px;">
+    <section style="position:relative; overflow:hidden; min-height:clamp(440px,62vh,640px); display:flex; align-items:center; background:linear-gradient(155deg,#211712 0%,#2f231c 55%,#3d2f27 100%); padding:clamp(48px,7vh,96px) clamp(20px,5vw,48px);">
+      <div style="position:absolute; inset:0; background:radial-gradient(62% 70% at 80% 55%, rgba(122,64,112,.4), transparent 60%);"></div>
+      <div style="position:absolute; inset:0; background:radial-gradient(56% 55% at 12% 96%, rgba(109,119,78,.28), transparent 60%);"></div>
+      <!-- bag + growing foliage -->
+      <div style="position:absolute; right:max(2vw, calc(50vw - 600px)); bottom:0; top:0; width:min(44%,480px); pointer-events:none; display:flex; align-items:flex-end; justify-content:center;">
+        <img src="assets/foliage.webp" alt="" aria-hidden="true" data-reveal="foliage" style="position:absolute; left:0; right:0; margin:0 auto; bottom:0; width:min(104%,560px); object-fit:contain; z-index:1; opacity:0; transform:scale(.5); transform-origin:bottom center; filter:drop-shadow(0 22px 30px rgba(0,0,0,.45));">
+        <img src="assets/bag-green.webp" alt="RePeat Nutrient-Rich Soil 20L bag" style="position:relative; z-index:2; height:min(82%,560px); max-width:100%; object-fit:contain; margin-bottom:-7%; filter:drop-shadow(0 42px 70px rgba(0,0,0,.6));">
+      </div>
+      <div style="position:relative; z-index:3; width:100%; max-width:1180px; margin:0 auto;">
+        <div style="max-width:600px;">
+          <div style="font-family:'League Spartan',sans-serif; font-size:12px; letter-spacing:.26em; text-transform:uppercase; color:rgba(255,255,255,.82); font-weight:700; margin-bottom:16px;">The portfolio</div>
+          <h1 style="font-family:'STIX Two Text',serif; font-weight:700; font-size:clamp(40px,6vw,76px); margin:0; color:#fff; line-height:1;">Our Products</h1>
+          <div data-reveal="line" style="height:2px; width:72px; background:rgba(255,255,255,.6); margin:20px 0 0; transform-origin:left; transform:scaleX(0);"></div>
+          <p style="font-size:clamp(15px,1.5vw,18px); line-height:1.65; color:rgba(255,255,255,.88); max-width:540px; margin:22px 0 30px;">Three growing families, each available across consumer, commercial and agricultural lines. Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+            <a onClick="{{ scrollHeather }}" data-fill="#9E6790" data-fill-text="#FFFFFF" style="cursor:pointer; font-size:13px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#fff; background:#7A4070; padding:12px 20px; border-radius:2px; transition:transform .25s ease;" style-hover="transform:translateY(-2px);">Heather</a>
+            <a onClick="{{ scrollRhodo }}" data-fill="#C065A0" data-fill-text="#FFFFFF" style="cursor:pointer; font-size:13px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#fff; background:#A84080; padding:12px 20px; border-radius:2px; transition:transform .25s ease;" style-hover="transform:translateY(-2px);">Rhododendrons</a>
+            <a onClick="{{ scrollBracken }}" data-fill="#8B9665" data-fill-text="#FFFFFF" style="cursor:pointer; font-size:13px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#fff; background:#6D774E; padding:12px 20px; border-radius:2px; transition:transform .25s ease;" style-hover="transform:translateY(-2px);">Bracken</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MATRIX -->
+    <section style="background:#F0ECE6; padding:clamp(56px,8vh,96px) clamp(20px,5vw,48px);">
+      <div style="max-width:1180px; margin:0 auto;">
+        <h2 style="font-family:'STIX Two Text',serif; font-weight:700; font-size:clamp(26px,3.4vw,40px); margin:0 0 8px; text-align:center;">The range at a glance</h2>
+        <p style="text-align:center; color:#514934; font-size:15px; margin:0 auto 48px; max-width:520px;">Every family is produced for three audiences and sold through dedicated channels.</p>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:24px;">
+          <sc-for list="{{ families }}" as="fam" hint-placeholder-count="3">
+            <div style="border-radius:8px; overflow:hidden; background:#fff; box-shadow:0 12px 34px rgba(43,32,28,.08); border:1px solid #E0D9CF;">
+              <div style="background:{{ fam.color }}; padding:18px 22px; display:flex; align-items:center; gap:14px; position:relative;">
+                <span style="font-size:46px;"><dc-import name="Medallion" family="{{ fam.key }}" on-dark="{{ true }}" size="46" hint-size="46px,46px"></dc-import></span>
+                <span style="font-family:'STIX Two Text',serif; font-weight:700; font-size:24px; color:#fff;">{{ fam.name }}</span>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr 1fr;">
+                <sc-for list="{{ segments }}" as="seg" hint-placeholder-count="3">
+                  <div style="padding:14px 12px; border-right:1px solid #ECE6DD; border-bottom:1px solid #ECE6DD;">
+                    <div style="font-size:11px; font-weight:700; letter-spacing:.03em; text-transform:uppercase; color:#2B201C; min-height:30px; line-height:1.25;">{{ seg.seg }}</div>
+                  </div>
+                </sc-for>
+                <sc-for list="{{ segments }}" as="seg" hint-placeholder-count="3">
+                  <div style="padding:14px 12px; border-right:1px solid #ECE6DD; border-bottom:1px solid #ECE6DD;">
+                    <sc-for list="{{ seg.items }}" as="it" hint-placeholder-count="3">
+                      <div style="font-size:12.5px; color:#514934; padding:3px 0; line-height:1.3; transform-origin:left center; transition:transform .2s cubic-bezier(.2,.7,.3,1), color .2s ease; cursor:default;" style-hover="transform:scale(1.32); color:#2B201C;">{{ it }}</div>
+                    </sc-for>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="background:#2B201C; padding:10px; text-align:center;"><span style="font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#fff;">Sold Through</span></div>
+              <div style="display:grid; grid-template-columns:1fr 1fr 1fr;">
+                <sc-for list="{{ segments }}" as="seg" hint-placeholder-count="3">
+                  <div style="padding:14px 12px; border-right:1px solid #ECE6DD;">
+                    <sc-for list="{{ seg.sold }}" as="ch" hint-placeholder-count="3">
+                      <div style="font-size:12px; color:#514934; padding:3px 0; line-height:1.3; transform-origin:left center; transition:transform .2s cubic-bezier(.2,.7,.3,1), color .2s ease; cursor:default;" style-hover="transform:scale(1.3); color:#2B201C;">{{ ch }}</div>
+                    </sc-for>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAMILY DETAIL SECTIONS -->
+    <div style="background:#F0ECE6; padding-top:10px;">
+    <sc-for list="{{ families }}" as="fam" hint-placeholder-count="3">
+    <section id="{{ fam.anchor }}" style="position:sticky; top:{{ fam.stickyTop }}; padding:0 clamp(20px,5vw,48px); margin-bottom:20px;">
+      <div style="max-width:1180px; margin:0 auto; border-radius:12px; overflow:hidden; background:#fff; box-shadow:0 -12px 30px rgba(43,32,28,.10), 0 20px 44px rgba(43,32,28,.14);">
+        <div style="display:flex; align-items:center; gap:18px; background:{{ fam.color }}; padding:15px 26px;">
+          <span style="font-size:50px;"><dc-import name="Medallion" family="{{ fam.key }}" on-dark="{{ true }}" size="50" hint-size="50px,50px"></dc-import></span>
+          <div>
+            <div style="font-family:'League Spartan',sans-serif; font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:rgba(255,255,255,.8); font-weight:700;">Product family</div>
+            <h2 style="font-family:'STIX Two Text',serif; font-weight:700; font-size:clamp(26px,3.4vw,40px); color:#fff; margin:2px 0 0;">{{ fam.name }}</h2>
+          </div>
+          <sc-if value="{{ fam.soon }}" hint-placeholder-val="{{ false }}"><span style="margin-left:auto; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#fff; background:rgba(255,255,255,.18); padding:7px 14px; border-radius:30px;">Coming soon</span></sc-if>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));">
+          <div style="background:#fff; padding:clamp(24px,3vw,40px); display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr)); gap:clamp(24px,3vw,40px); align-content:start;">
+            <sc-for list="{{ segments }}" as="seg" hint-placeholder-count="3">
+              <div>
+                <div style="height:2px; width:30px; background:{{ fam.color }}; margin-bottom:16px;"></div>
+                <h3 style="font-family:'League Spartan',sans-serif; font-weight:700; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:#2B201C; margin:0 0 6px;">{{ seg.seg }}</h3>
+                <sc-for list="{{ seg.items }}" as="it" hint-placeholder-count="3">
+                  <div style="display:flex; align-items:center; gap:11px; font-family:'STIX Two Text',serif; font-size:17px; color:#2B201C; padding:10px 0; border-top:1px solid #ECE6DD;"><span style="width:5px; height:5px; border-radius:50%; background:{{ fam.color }}; flex:none;"></span>{{ it }}</div>
+                </sc-for>
+                <div style="font-size:12.5px; line-height:1.5; color:#9A8E7E; margin-top:14px;">{{ seg.soldLine }}</div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="position:relative; min-height:360px; overflow:hidden; background-color:#ECE6DD; background-image:url({{ fam.pack }}); background-size:cover; background-position:center;">
+            <div style="position:absolute; right:18px; bottom:18px; width:34%; max-width:150px; aspect-ratio:1; border-radius:50%; border:1.5px solid rgba(255,255,255,.7); opacity:.9; transform:translate(7px,7px);"></div>
+            <div style="position:absolute; right:18px; bottom:18px; width:34%; max-width:150px; aspect-ratio:1; border-radius:50%; overflow:hidden; box-shadow:0 0 0 4px rgba(255,255,255,.92), 0 12px 26px rgba(43,32,28,.34); background-image:url({{ fam.circle }}); background-size:cover; background-position:center;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    </sc-for>
+    <div style="height:24vh;"></div>
+    </div>
+
+    <!-- B2B PROMPT BANNER -->
+    <section style="background:#2B201C; padding:clamp(48px,7vh,72px) clamp(20px,5vw,48px);">
+      <div style="max-width:1000px; margin:0 auto; display:flex; flex-wrap:wrap; gap:24px; align-items:center; justify-content:space-between;">
+        <div>
+          <h2 style="font-family:'STIX Two Text',serif; font-weight:700; font-size:clamp(24px,3vw,34px); color:#fff; margin:0 0 8px;">Looking for volume pricing or technical specifications?</h2>
+          <p style="color:#C0B09F; font-size:16px; margin:0;">Talk to our trade team — we&rsquo;ll help you spec the right blend at scale.</p>
+        </div>
+        <a onClick="{{ goTrade }}" data-fill="#7A4070" data-fill-text="#FFFFFF" style="cursor:pointer; flex:none; display:inline-flex; align-items:center; justify-content:center; line-height:1; font-size:14px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#2B201C; background:#fff; padding:16px 30px; border-radius:2px; transition:transform .25s cubic-bezier(.2,.7,.3,1), box-shadow .3s ease, background .25s ease;" style-hover="background:#E7E1D8; transform:translateY(-3px); box-shadow:0 14px 30px rgba(0,0,0,.25);" style-active="transform:translateY(-1px) scale(.98);">Trade enquiries</a>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <!-- ============ PAGE: SHOP ============ -->
+  <sc-if value="{{ isShop }}" hint-placeholder-val="{{ false }}">
+  <main data-screen-label="Shop" style="padding-top:72px;">
+    <div style="background:#6D774E; color:#fff; text-align:center; font-size:13.5px; font-weight:600; letter-spacing:.02em; padding:11px 16px;">Free UK mainland delivery on orders over £40 · Dispatched within 2 working days</div>
+    <section style="background:#F0ECE6; padding:clamp(40px,6vh,64px) clamp(20px,5vw,48px) clamp(24px,4vh,36px);">
+      <div style="max-width:1180px; margin:0 auto;">
+        <h1 style="font-family:'STIX Two Text',serif; font-weight:700; font-size:clamp(38px,5.5vw,68px); margin:0; color:#2B201C; line-height:1;">Shop</h1>
+        <div data-reveal="line" style="height:2px; width:64px; background:#7A4070; margin:18px 0 0; transform-origin:left; transform:scaleX(0);"></div>
+        <p style="font-size:clamp(15px,1.5vw,18px); color:#514934; margin:18px 0 0; max-width:520px;">Peat-free growing media for home gardeners. Delivered to your door.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:30px;">
+          <a onClick="{{ filterAll }}" style="cursor:pointer; font-size:13px; font-weight:700; letter-spacing:.03em; text-transform:uppercase; padding:10px 20px; border-radius:30px; border:1.5px solid #2B201C; color:{{ fAllC }}; background:{{ fAllBg }};">All Products</a>
+          <a onClick="{{ filterHeather }}" style="cursor:pointer; font-size:13px; font-weight:700; letter-spacing:.03em; text-transform:uppercase; padding:10px 20px; border-radius:30px; border:1.5px solid #7A4070; color:{{ fHeatherC }}; background:{{ fHeatherBg }};">Heather</a>
+          <a onClick="{{ filterRhodo }}" style="cursor:pointer; font-size:13px; font-weight:700; letter-spacing:.03em; text-transform:uppercase; padding:10px 20px; border-radius:30px; border:1.5px solid #A84080; color:{{ fRhodoC }}; background:{{ fRhodoBg }};">Rhododendrons</a>
+          <a onClick="{{ filterBracken }}" style="cursor:pointer; font-size:13px; font-weight:700; letter-spacing:.03em; text-transform:uppercase; padding:10px 20px; border-radius:30px; border:1.5px solid #6D774E; color:{{ fBrackenC }}; background:{{ fBrackenBg }};">Bracken</a>
+        </div>
+      </div>
+    </section>
+    <section style="background:#F0ECE6; padding:clamp(8px,2vh,16px) clamp(20px,5vw,48px) clamp(64px,9vh,100px);">
+      <div style="max-width:1180px; margin:0 auto;">
+        <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr)); gap:26px;">
+          <sc-for list="{{ filteredProducts }}" as="p" hint-placeholder-count="5">
+            <div style="background:#fff; border-radius:7px; overflow:hidden; box-shadow:0 8px 24px rgba(43,32,28,.07); border:1px solid #E0D9CF; display:flex; flex-direction:column;">
+              <div style="height:5px; background:{{ p.color }};"></div>
+              <div style="position:relative; aspect-ratio:4/3; background:#EDE7DE; background-image:url({{ p.img }}); background-size:cover; background-position:center;">
+                <sc-if value="{{ p.soon }}" hint-placeholder-val="{{ false }}"><div style="position:absolute; inset:0; background:rgba(43,32,28,.45); display:grid; place-items:center;"><span style="font-size:13px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#fff; border:1.5px solid #fff; padding:8px 16px; border-radius:30px;">Coming soon</span></div></sc-if>
+              </div>
+              <div style="padding:20px; display:flex; flex-direction:column; flex:1;">
+                <div style="font-size:10.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:{{ p.color }}; margin-bottom:7px;">{{ p.familyName }}</div>
+                <h3 style="font-family:'STIX Two Text',serif; font-weight:700; font-size:19px; margin:0 0 8px; color:#2B201C;">{{ p.name }}</h3>
+                <p style="font-size:13px; line-height:1.55; color:#514934; margin:0 0 14px;">{{ p.blurb }}</p>
+                <div style="display:flex; align-items:baseline; justify-content:space-between; margin-top:auto; margin-bottom:14px;">
+                  <span style="font-size:12px; color:#514934; letter-spacing:.04em;">{{ p.size }}</span>
+                  <span style="font-family:'League Spartan',sans-serif; font-weight:700; font-size:20px; color:#2B201C;">{{ p.price }}</span>
+                </div>
+                <sc-if value="{{ p.buyable }}" hint-placeholder-val="{{ true }}">
+                  <div style="display:flex; gap:8px;">
+                    <a onClick="{{ p.view }}" style="cursor:pointer; flex:none; display:grid; place-items:center; width:44px; border:1.5px solid #CDC7C2; border-radius:2px; color:#2B201C;" title="Quick view"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4-4" stroke-linecap="round"></path></svg></a>
+                    <a onClick="{{ p.add }}" style="cursor:pointer; flex:1; text-align:center; font-size:13px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#fff; padding:13px; border-radius:2px; background:{{ p.color }}; transition:transform .25s ease, filter .25s ease;" style-hover="transform:translateY(-2px); filter:brightness(1.12);">Add to Basket</a>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ p.soon }}" hint-placeholder-val="{{ false }}">
+                  <a onClick="{{ goContact }}" style="cursor:pointer; text-align:center; font-size:13px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#2B201C; padding:13px; border-radius:2px; border:1.5px solid #CDC7C2;">Notify me</a>
+                </sc-if>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <!-- product quick view -->
+  <sc-if value="{{ productOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed; inset:0; z-index:80; background:rgba(20,15,12,.55); display:flex; align-items:center; justify-content:center; padding:20px;" onClick="{{ closeProduct }}">
+      <div style="background:#F0ECE6; border-radius:10px; max-width:840px; width:100%; max-height:90vh; overflow-y:auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));" onClick="{{ stop }}">
+        <div style="min-height:300px; background-image:url({{ activeImg }}); background-size:cover; background-position:center; border-top:6px solid {{ activeColor }};"></div>
+        <div style="padding:clamp(26px,3vw,40px); position:relative;">
+          <a onClick="{{ closeProduct }}" style="cursor:pointer; position:absolute; top:18px; right:18px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B201C" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+          <div style="font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:{{ activeColor }}; margin-bottom:8px;">{{ activeFamilyName }}</div>
+          <h2 style="font-family:'STIX Two Text',serif; font-weight:700; font-size:28px; margin:0 0 6px; color:#2B201C;">{{ activeName }}</h2>
+          <div style="font-family:'League Spartan',sans-serif; font-weight:700; font-size:24px; color:#2B201C; margin-bottom:16px;">{{ activePrice }} <span style="font-size:13px; font-weight:500; color:#514934;">· {{ activeSize }}</span></div>
+          <p style="font-size:14px; line-height:1.7; color:#514934; margin:0 0 18px;">{{ activeDesc }}</p>
+          <div style="background:#fff; border:1px solid #E0D9CF; border-radius:8px; padding:16px 18px; margin-bottom:18px;">
+            <div style="font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#7A4070; margin-bottom:10px;">Key benefits</div>
+            <div style="display:flex; align-items:center; gap:10px; font-size:14px; color:#2B201C; padding:4px 0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6D774E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"></path></svg>Peat-free and sustainable by design</div>
+            <div style="display:flex; align-items:center; gap:10px; font-size:14px; color:#2B201C; padding:4px 0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6D774E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"></path></svg>Supports soil health &amp; biodiversity</div>
+            <div style="display:flex; align-items:center; gap:10px; font-size:14px; color:#2B201C; padding:4px 0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6D774E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"></path></svg>Nutrient-rich for strong, vibrant growth</div>
+          </div>
+          <a onClick="{{ toggleHowto }}" style="cursor:pointer; display:flex; align-items:center; justify-content:space-between; font-size:13px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#2B201C; border-top:1px solid #CDC7C2; border-bottom:1px solid #CDC7C2; padding:14px 0; margin-bottom:18px;">How to use <span style="font-size:18px;">{{ howtoSign }}</span></a>
+          <sc-if value="{{ howtoOpen }}" hint-placeholder-val="{{ false }}">
+            <ol style="margin:0 0 18px; padding-left:20px; color:#514934; font-size:14px; line-height:1.7;">
+              <li>Loosen and prepare your bed or container.</li>
+              <li>Apply a generous layer and work in lightly.</li>
+              <li>Plant, firm gently and water in well.</li>
+              <li>Top up through the season as needed.</li>
+            </ol>
+          </sc-if>
+          <a onClick="{{ addActive }}" style="cursor:pointer; display:block; text-align:center; font-size:14px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#fff; padding:16px; border-radius:2px; background:{{ activeColor }};">Add to Basket — {{ activePrice }}</a>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ============ PAGE: TRADE ============ -->
+  <sc-if value="{{ isTrade }}" hint-placeholder-val="{{ false }}">
+  <main data-screen-label="Trade" style="padding-top:72px;">
+    <section style="position:relative; min-height:62vh; display:flex; align-items:center; overflow:hidden; background:linear-gradient(155deg,#211712 0%,#2f231c 55%,#3d2f27 100%);">
+      <div style="position:absolute; inset:0; background:radial-gradient(60% 70% at 74% 50%, rgba(122,64,112,.42), transparent 60%);"></div>
+      <div style="position:absolute; inset:0; background:radial-gradient(56% 55% at 12% 96%, rgba(109,119,78,.3), transparent 60%);"></div>
+      <div data-reveal="line-v" style="position:absolute; left:7%; top:0; bottom:0; width:1px; background:rgba(240,236,230,.16); transform-origin:top; transform:scaleY(0);"></div>
+      <!-- single line-drawn hero plant -->
+      <div style="position:absolute; right:max(4vw, calc(50vw - 590px)); bottom:8%; top:0; width:min(40%,420px); pointer-events:none; display:flex; align-items:center; justify-content:center;">
+        <svg viewBox="0 0 420 560" preserveAspectRatio="xMidYMid meet" style="width:100%; height:88%; overflow:visible;">
+          <ellipse cx="210" cy="548" rx="120" ry="12" fill="#000" opacity="0"></ellipse>
+          <g id="tradePlantLean" style="transform-box:fill-box; transform-origin:50% 100%; transition:transform .6s cubic-bezier(.2,.7,.3,1);">
+            <path d="M210,470 C204,408 217,372 210,318 C204,268 215,230 210,150" data-reveal="draw" data-delay="600" data-dur="1200" pathLength="1" fill="none" stroke="#F0ECE6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray:1; stroke-dashoffset:1;"></path>
+            <path d="M210,372 C176,360 150,367 137,392 C166,405 197,395 210,372 Z" data-reveal="draw" data-delay="1500" data-dur="650" pathLength="1" fill="none" stroke="#F0ECE6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray:1; stroke-dashoffset:1;"></path>
+            <path d="M210,318 C244,306 270,313 283,338 C254,351 223,341 210,318 Z" data-reveal="draw" data-delay="1750" data-dur="650" pathLength="1" fill="none" stroke="#F0ECE6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray:1; stroke-dashoffset:1;"></path>
+            <path d="M210,266 C181,255 158,261 147,283 C172,294 198,285 210,266 Z" data-reveal="draw" data-delay="2000" data-dur="650" pathLength="1" fill="none" stroke="#F0ECE6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray:1; stroke-dashoffset:1;"></path>
+            <path d="M210,220 C238,209 261,214 271,234 C247,245 222,236 210,220 Z" data-reveal="draw" data-delay="2250" data-dur="650" pathLength="1" fill="none" stroke="#F0ECE6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray:1; stroke-dashoffset:1;"></path>
+            <path d="M210,168 C196,150 198,120 210,98 C222,120 224,150 210,168 Z" data-reveal="draw" data-delay="2500" data-dur="700" pathLength="1" fill="none" stroke="#F0ECE6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray:1; stroke-dashoffset:1;"></path>
+            <path d="M210,372 C209,348 210,330 210,318" data-reveal="draw" data-delay="1600" data-dur="500" pathLength="1" fill="none" stroke="#F0ECE6" stroke-width="1" stroke-linecap="round" opacity=".5" style="stroke-dasharray:1; stroke-dashoffset:1;"></path>
+          </g>
+          <path d="M150,468 C150,458 270,458 270,468" data-reveal="draw" data-delay="100" data-dur="600" pathLength="1" fill="none" stroke="#F0ECE6" stroke-width="1.8" stroke-linecap="round" style="stroke-dasharray:1; stroke-dashoffset:1;"></path>
+          <path d="M150,468 C150,478 270,478 270,468" data-reveal="draw" data-delay="0" data-dur="600" pathLength="1" fill="none" stroke="#F0ECE6" stroke-width="1.8" stroke-linecap="round" style="stroke-dasharray:1; stroke-dashoffset:1;"></path>
+          <path d="M156,474 L178,556 C178,556 242,556 242,556 L264,474" data-reveal="draw" data-delay="250" data-dur="800" pathLength="1" fill="none" stroke="#F0ECE6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray:1; stroke-dashoffset:1;"></path>
+          <path d="M178,556 C178,556 210,566 242,556" data-reveal="draw" data-delay="450" data-dur="500" pathLength="1" fill="none" stroke="#F0ECE6" stroke-width="1.8" stroke-linecap="round" style="stroke-dasharray:1; stroke-dashoffset:1;"></path>
+        </svg>
+      </div>
+      <div style="position:relative; z-index:2; max-width:1180px; width:100%; margin:0 auto; padding:0 clamp(20px,5vw,48px);">
+        <div style="max-width:560px;">
+          <div style="font-family:'League Spartan',sans-serif; font-size:12px; letter-spacing:.24em; text-transform:uppercase; color:rgba(255,255,255,.82); font-weight:700; margin-bottom:16px;">Trade &amp; commercial</div>
+          <h1 style="font-family:'STIX Two Text',serif; font-weight:700; font-size:clamp(40px,6.5vw,84px); color:#fff; margin:0; line-height:.98;">Grow with RePeat</h1>
+          <div data-reveal="line" style="height:2px; width:76px; background:rgba(255,255,255,.6); margin:20px 0 0; transform-origin:left; transform:scaleX(0);"></div>
+          <p style="color:rgba(255,255,255,.9); font-size:clamp(15px,1.7vw,20px); margin:20px 0 28px; max-width:520px; line-height:1.55;">Volume supply for commercial growers, nurseries, glasshouses, and agriculture.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:14px;">
+            <a href="tel:+441573555142" data-fill="#7A4070" data-fill-text="#FFFFFF" style="display:inline-flex; align-items:center; gap:10px; font-size:14px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#2B201C; background:#fff; padding:15px 26px; border-radius:2px; text-decoration:none; transition:transform .25s ease;" style-hover="transform:translateY(-3px);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg>Call 01573 555 142</a>
+            <a onClick="{{ scrollTradeForm }}" data-fill="#7A4070" data-fill-text="#FFFFFF" style="cursor:pointer; display:inline-flex; align-items:center; line-height:1; font-size:14px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#fff; border:1.5px solid rgba(255,255,255,.75); padding:15px 26px; border-radius:2px; transition:transform .25s ease;" style-hover="transform:translateY(-3px);">Send an enquiry</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- audience selector -->
+    <section style="background:#F0ECE6; padding:clamp(56px,8vh,90px) clamp(20px,5vw,48px) clamp(24px,4vh,40px);">
+      <div style="max-width:1180px; margin:0 auto;">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:22px;">
+          <sc-for list="{{ tradeSegs }}" as="t" hint-placeholder-count="3">
+            <a onClick="{{ t.scroll }}" style="cursor:pointer; position:relative; border-radius:8px; overflow:hidden; min-height:230px; display:flex; flex-direction:column; justify-content:flex-end; padding:26px; text-decoration:none; transition:transform .45s cubic-bezier(.2,.7,.3,1), box-shadow .45s ease;" style-hover="transform:translateY(-6px); box-shadow:0 22px 48px rgba(43,32,28,.22);">
+              <div style="position:absolute; inset:0; background-image:url({{ t.img }}); background-size:cover; background-position:center;"></div>
+              <div style="position:absolute; inset:0; background:linear-gradient(180deg,rgba(24,17,13,.1),rgba(24,17,13,.82));"></div>
+              <div style="position:relative;">
+                <h3 style="font-family:'STIX Two Text',serif; font-weight:700; font-size:24px; color:#fff; margin:0 0 6px;">{{ t.title }}</h3>
+                <div style="font-size:13px; color:rgba(255,255,255,.82); letter-spacing:.02em;">{{ t.tag }}</div>
+              </div>
+            </a>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <!-- range by segment -->
+    <section style="background:#F0ECE6; padding:clamp(24px,4vh,40px) clamp(20px,5vw,48px) clamp(56px,8vh,90px);">
+      <div style="max-width:1180px; margin:0 auto;">
+        <h2 style="font-family:'STIX Two Text',serif; font-weight:700; font-size:clamp(26px,3.4vw,40px); margin:0 0 36px;">Product range by industry</h2>
+        <div style="background:#F0ECE6; padding-top:6px;">
+        <sc-for list="{{ tradeSegs }}" as="t" hint-placeholder-count="3">
+          <section id="{{ t.anchor }}" style="position:sticky; top:{{ t.stickyTop }}; margin-bottom:20px;">
+            <div style="border-radius:12px; overflow:hidden; background:#fff; box-shadow:0 -12px 30px rgba(43,32,28,.10), 0 20px 44px rgba(43,32,28,.14);">
+              <div style="display:flex; align-items:center; gap:18px; background:{{ t.color }}; padding:15px 26px;">
+                <span style="font-size:50px;"><dc-import name="Medallion" family="{{ t.fam }}" on-dark="{{ true }}" size="50" hint-size="50px,50px"></dc-import></span>
+                <div>
+                  <div style="font-family:'League Spartan',sans-serif; font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:rgba(255,255,255,.8); font-weight:700;">Industry</div>
+                  <h3 style="font-family:'STIX Two Text',serif; font-weight:700; font-size:clamp(26px,3.4vw,40px); color:#fff; margin:2px 0 0;">{{ t.title }}</h3>
+                </div>
+              </div>
+              <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));">
+                <div style="padding:clamp(26px,3vw,40px);">
+                  <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px;">
+                    <sc-for list="{{ t.lines }}" as="ln" hint-placeholder-count="3">
+                      <span style="font-size:13px; font-weight:600; white-space:nowrap; color:{{ t.color }}; background:#F3EEE7; border:1px solid #E6DED3; padding:7px 15px; border-radius:30px;">{{ ln }}</span>
+                    </sc-for>
+                  </div>
+                  <p style="font-size:14px; line-height:1.7; color:#514934; margin:0 0 14px;">{{ t.note }}</p>
+                  <p style="font-size:14px; line-height:1.7; color:#514934; margin:0 0 14px;">{{ t.note2 }}</p>
+                  <p style="font-size:14px; line-height:1.7; color:#514934; margin:0;">{{ t.note3 }}</p>
+                </div>
+                <div style="min-height:260px; background-image:url({{ t.img }}); background-size:cover; background-position:center;"></div>
+              </div>
+            </div>
+          </section>
+        </sc-for>
+        <div style="height:22vh;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- why trade -->
+    <section style="background:linear-gradient(155deg,#211712 0%,#2f231c 55%,#3d2f27 100%); padding:clamp(56px,8vh,90px) clamp(20px,5vw,48px);">
+      <div style="max-width:1080px; margin:0 auto;">
+        <h2 style="font-family:'STIX Two Text',serif; font-weight:700; font-size:clamp(26px,3.4vw,40px); text-align:center; margin:0 0 48px; color:#F0ECE6;">Why RePeat for trade</h2>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); gap:30px;">
+          <div style="text-align:center;">
+            <div style="width:64px; height:64px; border-radius:50%; border:1.5px solid #9E6790; display:grid; place-items:center; margin:0 auto 20px;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#9E6790" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z"></path><circle cx="7" cy="18" r="1.6"></circle><circle cx="17.5" cy="18" r="1.6"></circle></svg></div>
+            <h3 style="font-family:'STIX Two Text',serif; font-weight:700; font-size:21px; margin:0 0 10px; color:#F0ECE6;">Supply Reliability</h3>
+            <p style="font-size:14px; line-height:1.65; color:#C0B09F; margin:0;">British-grown and consistently specified, batch after batch. Lorem ipsum dolor sit amet consectetur.</p>
+          </div>
+          <div style="text-align:center;">
+            <div style="width:64px; height:64px; border-radius:50%; border:1.5px solid #C065A0; display:grid; place-items:center; margin:0 auto 20px;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#C065A0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"></path></svg></div>
+            <h3 style="font-family:'STIX Two Text',serif; font-weight:700; font-size:21px; margin:0 0 10px; color:#F0ECE6;">Technical Performance</h3>
+            <p style="font-size:14px; line-height:1.65; color:#C0B09F; margin:0;">Biodigesting technology with a defined nutrient profile. Lorem ipsum dolor sit amet consectetur adipiscing.</p>
+          </div>
+          <div style="text-align:center;">
+            <div style="width:64px; height:64px; border-radius:50%; border:1.5px solid #8B9665; display:grid; place-items:center; margin:0 auto 20px;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#8B9665" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.5-5.8L20 8M20 4v4h-4M20 12a8 8 0 0 1-13.5 5.8L4 16M4 20v-4h4"></path></svg></div>
+            <h3 style="font-family:'STIX Two Text',serif; font-weight:700; font-size:21px; margin:0 0 10px; color:#F0ECE6;">Sustainability Credentials</h3>
+            <p style="font-size:14px; line-height:1.65; color:#C0B09F; margin:0;">Peat-free, regenerative and built on circular systems. Lorem ipsum dolor sit amet consectetur.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- trade form -->
+    <section id="trade-form" style="background:#F0ECE6; padding:clamp(56px,8vh,96px) clamp(20px,5vw,48px);">
+      <div style="max-width:1080px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:clamp(36px,5vw,64px); align-items:start;">
+        <div>
+          <h2 style="font-family:'STIX Two Text',serif; font-weight:700; font-size:clamp(28px,3.6vw,44px); margin:0 0 16px; line-height:1.05;">Start a trade enquiry</h2>
+          <p style="font-size:15px; line-height:1.7; color:#514934; margin:0 0 28px;">Tell us about your operation and a member of our team will be in touch within two working days. Prefer to talk? Call us directly.</p>
+          <div style="display:flex; align-items:center; gap:14px; padding:16px 0; border-top:1px solid #CDC7C2;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7A4070" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg>
+            <div><div style="font-size:12px; letter-spacing:.04em; text-transform:uppercase; color:#514934;">Trade line</div><a href="tel:+441573555142" style="font-size:18px; font-weight:700; color:#2B201C; text-decoration:none;">01573 555 142</a></div>
+          </div>
+          <div style="display:flex; align-items:center; gap:14px; padding:16px 0; border-top:1px solid #CDC7C2;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7A4070" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v12H3z"></path><path d="M3 7l9 6 9-6"></path></svg>
+            <div><div style="font-size:12px; letter-spacing:.04em; text-transform:uppercase; color:#514934;">Email</div><a href="mailto:trade@repeat-soilsolutions.co.uk" style="font-size:16px; font-weight:600; color:#2B201C; text-decoration:none;">trade@repeat-soilsolutions.co.uk</a></div>
+          </div>
+        </div>
+        <div style="background:#fff; border:1px solid #E0D9CF; border-radius:10px; padding:clamp(24px,3vw,36px);">
+          <sc-if value="{{ tradeSent }}" hint-placeholder-val="{{ false }}">
+            <div style="text-align:center; padding:30px 6px;">
+              <div style="width:58px; height:58px; border-radius:50%; background:#6D774E; display:grid; place-items:center; margin:0 auto 16px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"></path></svg></div>
+              <h3 style="font-family:'STIX Two Text',serif; font-size:24px; margin:0 0 8px;">Enquiry received</h3>
+              <p style="font-size:14px; color:#514934; line-height:1.6; margin:0;">Thank you. We&rsquo;ll respond within two working days. A confirmation has been sent to your email.</p>
+            </div>
+          </sc-if>
+          <sc-if value="{{ tradeForm }}" hint-placeholder-val="{{ true }}">
+          <form onSubmit="{{ submitTrade }}">
+            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); gap:16px;">
+              <label style="display:block;"><span style="font-size:12px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:#2B201C; display:block; margin-bottom:6px;">Full name *</span><input name="name" type="text" style="width:100%; padding:12px 13px; border:1px solid #CDC7C2; border-radius:3px; font-family:inherit; font-size:15px; background:#FAF8F4; color:#2B201C;"></label>
+              <label style="display:block;"><span style="font-size:12px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:#2B201C; display:block; margin-bottom:6px;">Company *</span><input name="company" type="text" style="width:100%; padding:12px 13px; border:1px solid #CDC7C2; border-radius:3px; font-family:inherit; font-size:15px; background:#FAF8F4; color:#2B201C;"></label>
+            </div>
+            <label style="display:block; margin-top:16px;"><span style="font-size:12px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:#2B201C; display:block; margin-bottom:6px;">Business type *</span>
+              <select name="btype" style="width:100%; padding:12px 13px; border:1px solid #CDC7C2; border-radius:3px; font-family:inherit; font-size:15px; background:#FAF8F4; color:#2B201C;"><option value="">Please select…</option><option>Nursery</option><option>Glasshouse</option><option>Commercial Grower</option><option>Farmer</option><option>Merchant</option><option>Garden Centre</option><option>Other</option></select>
+            </label>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); gap:16px; margin-top:16px;">
+              <label style="display:block;"><span style="font-size:12px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:#2B201C; display:block; margin-bottom:6px;">Email *</span><input name="email" type="email" style="width:100%; padding:12px 13px; border:1px solid #CDC7C2; border-radius:3px; font-family:inherit; font-size:15px; background:#FAF8F4; color:#2B201C;"></label>
+              <label style="display:block;"><span style="font-size:12px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:#2B201C; display:block; margin-bottom:6px;">Phone</span><input name="phone" type="tel" style="width:100%; padding:12px 13px; border:1px solid #CDC7C2; border-radius:3px; font-family:inherit; font-size:15px; background:#FAF8F4; color:#2B201C;"></label>
+            </div>
+            <label style="display:block; margin-top:16px;"><span style="font-size:12px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:#2B201C; display:block; margin-bottom:6px;">Estimated annual volume</span>
+              <select name="volume" style="width:100%; padding:12px 13px; border:1px solid #CDC7C2; border-radius:3px; font-family:inherit; font-size:15px; background:#FAF8F4; color:#2B201C;"><option value="">Please select…</option><option>Under 10 tonnes</option><option>10–50 tonnes</option><option>50–200 tonnes</option><option>200+ tonnes</option></select>
+            </label>
+            <label style="display:block; margin-top:16px;"><span style="font-size:12px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:#2B201C; display:block; margin-bottom:6px;">Message</span><textarea name="message" rows="4" style="width:100%; padding:12px 13px; border:1px solid #CDC7C2; border-radius:3px; font-family:inherit; font-size:15px; background:#FAF8F4; color:#2B201C; resize:vertical;"></textarea></label>
+            <label style="display:flex; gap:10px; align-items:flex-start; margin-top:16px; font-size:13px; color:#514934; line-height:1.5;"><input name="gdpr" type="checkbox" style="margin-top:3px; accent-color:#7A4070;">I agree to RePeat Soil Solutions storing my details to respond to this enquiry.</label>
+            <sc-if value="{{ tradeErr }}" hint-placeholder-val="{{ false }}"><div style="margin-top:14px; font-size:13px; color:#A8323C; font-weight:600;">{{ tradeErrMsg }}</div></sc-if>
+            <button type="submit" data-fill="#7A4070" style="margin-top:20px; width:100%; display:inline-flex; align-items:center; justify-content:center; line-height:1; font-size:14px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#fff; background:#2B201C; padding:17px; border:none; border-radius:2px; cursor:pointer; transition:transform .25s cubic-bezier(.2,.7,.3,1), box-shadow .3s ease, background .25s ease, letter-spacing .25s ease;" style-hover="background:#3d2c24; transform:translateY(-2px); box-shadow:0 12px 26px rgba(43,32,28,.3); letter-spacing:.08em;" style-active="transform:translateY(0) scale(.99);">Submit Enquiry</button>
+          </form>
+          </sc-if>
+        </div>
+      </div>
+    </section>
+
+    <!-- distribution -->
+    <section style="background:#2B201C; padding:clamp(48px,7vh,72px) clamp(20px,5vw,48px);">
+      <div style="max-width:1080px; margin:0 auto; text-align:center;">
+        <div style="font-size:12px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:#C0B09F; margin-bottom:18px;">Distribution channels</div>
+        <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center;">
+          <span style="font-size:14px; color:#F0ECE6; border:1px solid rgba(240,236,230,.25); padding:9px 18px; border-radius:30px;">Garden Centres</span>
+          <span style="font-size:14px; color:#F0ECE6; border:1px solid rgba(240,236,230,.25); padding:9px 18px; border-radius:30px;">Commercial Horticulture</span>
+          <span style="font-size:14px; color:#F0ECE6; border:1px solid rgba(240,236,230,.25); padding:9px 18px; border-radius:30px;">Nurseries</span>
+          <span style="font-size:14px; color:#F0ECE6; border:1px solid rgba(240,236,230,.25); padding:9px 18px; border-radius:30px;">Retail</span>
+          <span style="font-size:14px; color:#F0ECE6; border:1px solid rgba(240,236,230,.25); padding:9px 18px; border-radius:30px;">Glasshouses</span>
+          <span style="font-size:14px; color:#F0ECE6; border:1px solid rgba(240,236,230,.25); padding:9px 18px; border-radius:30px;">Farmers Estates</span>
+          <span style="font-size:14px; color:#F0ECE6; border:1px solid rgba(240,236,230,.25); padding:9px 18px; border-radius:30px;">Agriculture Merchants</span>
+        </div>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <!-- ============ PAGE: CONTACT ============ -->
+  <sc-if value="{{ isContact }}" hint-placeholder-val="{{ false }}">
+  <main data-screen-label="Contact" style="padding-top:72px;">
+    <section style="position:relative; overflow:hidden; background:linear-gradient(155deg,#211712 0%,#2f231c 55%,#3d2f27 100%); padding:clamp(48px,7vh,90px) clamp(20px,5vw,48px);">
+      <div style="position:absolute; inset:0; background:radial-gradient(60% 80% at 82% 50%, rgba(122,64,112,.4), transparent 60%);"></div>
+      <div style="position:absolute; inset:0; background:radial-gradient(50% 55% at 10% 98%, rgba(109,119,78,.26), transparent 60%);"></div>
+      <div data-reveal="line-v" style="position:absolute; left:7%; top:0; bottom:0; width:1px; background:rgba(240,236,230,.16); transform-origin:top; transform:scaleY(0);"></div>
+      <img src="assets/circle-ring.webp" alt="" aria-hidden="true" style="position:absolute; right:max(-4%, calc(50vw - 640px)); top:50%; transform:translateY(-50%); width:min(46%,460px); opacity:.4; pointer-events:none;">
+      <div style="position:relative; z-index:2; width:100%; max-width:1080px; margin:0 auto;">
+        <div style="font-family:'League Spartan',sans-serif; font-size:12px; letter-spacing:.26em; text-transform:uppercase; color:rgba(255,255,255,.82); font-weight:700; margin-bottom:16px;">Contact</div>
+        <h1 style="font-family:'STIX Two Text',serif; font-weight:700; font-size:clamp(40px,6vw,76px); margin:0; color:#fff; line-height:1;">Get in Touch</h1>
+        <div data-reveal="line" style="height:2px; width:72px; background:rgba(255,255,255,.6); margin:18px 0 0; transform-origin:left; transform:scaleX(0);"></div>
+        <p style="font-size:clamp(15px,1.6vw,18px); color:rgba(255,255,255,.88); margin:20px 0 0; max-width:560px; line-height:1.6;">Whether you&rsquo;re a home gardener, a commercial grower, or simply curious about what we do — we&rsquo;d love to hear from you.</p>
+      </div>
+    </section>
+    <section style="background:#F0ECE6; padding:clamp(40px,6vh,64px) clamp(20px,5vw,48px) clamp(24px,4vh,36px);">
+      <div style="max-width:1080px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:18px;">
+        <div style="background:#fff; border:1px solid #E0D9CF; border-radius:8px; padding:28px; border-top:4px solid #7A4070; transition:transform .35s cubic-bezier(.2,.7,.3,1), box-shadow .35s ease;" style-hover="transform:translateY(-4px); box-shadow:0 18px 40px rgba(43,32,28,.12);">
+          <h3 style="font-family:'STIX Two Text',serif; font-weight:700; font-size:21px; margin:0 0 8px;">Looking to buy?</h3>
+          <p style="font-size:14px; color:#514934; line-height:1.6; margin:0 0 18px;">Browse our consumer range and order online.</p>
+          <a onClick="{{ goShop }}" style="cursor:pointer; font-size:13px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#7A4070; display:inline-flex; align-items:center; gap:8px;">Visit the shop <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+        </div>
+        <div style="background:#fff; border:1px solid #E0D9CF; border-radius:8px; padding:28px; border-top:4px solid #6D774E; transition:transform .35s cubic-bezier(.2,.7,.3,1), box-shadow .35s ease;" style-hover="transform:translateY(-4px); box-shadow:0 18px 40px rgba(43,32,28,.12);">
+          <h3 style="font-family:'STIX Two Text',serif; font-weight:700; font-size:21px; margin:0 0 8px;">Commercial enquiry?</h3>
+          <p style="font-size:14px; color:#514934; line-height:1.6; margin:0 0 18px;">Volume pricing, specifications, and trade accounts.</p>
+          <a onClick="{{ goTrade }}" style="cursor:pointer; font-size:13px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#6D774E; display:inline-flex; align-items:center; gap:8px;">Trade enquiries <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+        </div>
+        <div style="background:#fff; border:1px solid #E0D9CF; border-radius:8px; padding:28px; border-top:4px solid #A84080; transition:transform .35s cubic-bezier(.2,.7,.3,1), box-shadow .35s ease;" style-hover="transform:translateY(-4px); box-shadow:0 18px 40px rgba(43,32,28,.12);">
+          <h3 style="font-family:'STIX Two Text',serif; font-weight:700; font-size:21px; margin:0 0 8px;">Something else?</h3>
+          <p style="font-size:14px; color:#514934; line-height:1.6; margin:0 0 18px;">Use the form below for all other enquiries.</p>
+          <span style="font-size:13px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#A84080;">See the form ↓</span>
+        </div>
+      </div>
+    </section>
+    <section style="background:#F0ECE6; padding:0 clamp(20px,5vw,48px) clamp(64px,9vh,100px);">
+      <div style="max-width:1080px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:clamp(32px,5vw,56px); align-items:stretch;">
+        <div style="background:#fff; border:1px solid #E0D9CF; border-radius:10px; padding:clamp(24px,3vw,36px);">
+          <sc-if value="{{ contactSent }}" hint-placeholder-val="{{ false }}">
+            <div style="text-align:center; padding:30px 6px;">
+              <div style="width:58px; height:58px; border-radius:50%; background:#6D774E; display:grid; place-items:center; margin:0 auto 16px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"></path></svg></div>
+              <h3 style="font-family:'STIX Two Text',serif; font-size:24px; margin:0 0 8px;">Message sent</h3>
+              <p style="font-size:14px; color:#514934; line-height:1.6; margin:0;">Thanks for getting in touch — we aim to respond within two working days.</p>
+            </div>
+          </sc-if>
+          <sc-if value="{{ contactForm }}" hint-placeholder-val="{{ true }}">
+          <form onSubmit="{{ submitContact }}">
+            <h2 style="font-family:'STIX Two Text',serif; font-weight:700; font-size:24px; margin:0 0 20px;">Send a message</h2>
+            <label style="display:block; margin-bottom:16px;"><span style="font-size:12px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:#2B201C; display:block; margin-bottom:6px;">Full name *</span><input name="name" type="text" style="width:100%; padding:12px 13px; border:1px solid #CDC7C2; border-radius:3px; font-family:inherit; font-size:15px; background:#FAF8F4; color:#2B201C;"></label>
+            <label style="display:block; margin-bottom:16px;"><span style="font-size:12px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:#2B201C; display:block; margin-bottom:6px;">Email *</span><input name="email" type="email" style="width:100%; padding:12px 13px; border:1px solid #CDC7C2; border-radius:3px; font-family:inherit; font-size:15px; background:#FAF8F4; color:#2B201C;"></label>
+            <label style="display:block; margin-bottom:16px;"><span style="font-size:12px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:#2B201C; display:block; margin-bottom:6px;">Subject *</span>
+              <select name="subject" style="width:100%; padding:12px 13px; border:1px solid #CDC7C2; border-radius:3px; font-family:inherit; font-size:15px; background:#FAF8F4; color:#2B201C;"><option value="">Please select…</option><option>General Enquiry</option><option>Press &amp; Media</option><option>Partnership</option><option>Product Question</option><option>Other</option></select>
+            </label>
+            <label style="display:block; margin-bottom:16px;"><span style="font-size:12px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:#2B201C; display:block; margin-bottom:6px;">Message *</span><textarea name="message" rows="5" style="width:100%; padding:12px 13px; border:1px solid #CDC7C2; border-radius:3px; font-family:inherit; font-size:15px; background:#FAF8F4; color:#2B201C; resize:vertical;"></textarea></label>
+            <label style="display:flex; gap:10px; align-items:flex-start; font-size:13px; color:#514934; line-height:1.5;"><input name="gdpr" type="checkbox" style="margin-top:3px; accent-color:#7A4070;">I agree to RePeat Soil Solutions storing my details to respond to this enquiry.</label>
+            <sc-if value="{{ contactErr }}" hint-placeholder-val="{{ false }}"><div style="margin-top:14px; font-size:13px; color:#A8323C; font-weight:600;">{{ contactErrMsg }}</div></sc-if>
+            <button type="submit" data-fill="#7A4070" style="margin-top:20px; width:100%; display:inline-flex; align-items:center; justify-content:center; line-height:1; font-size:14px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#fff; background:#2B201C; padding:17px; border:none; border-radius:2px; cursor:pointer; transition:transform .25s cubic-bezier(.2,.7,.3,1), box-shadow .3s ease, background .25s ease, letter-spacing .25s ease;" style-hover="background:#3d2c24; transform:translateY(-2px); box-shadow:0 12px 26px rgba(43,32,28,.3); letter-spacing:.08em;" style-active="transform:translateY(0) scale(.99);">Send Message</button>
+            <p style="font-size:12.5px; color:#514934; text-align:center; margin:16px 0 0;">We aim to respond to all enquiries within 2 working days.</p>
+          </form>
+          </sc-if>
+        </div>
+        <div style="display:flex; flex-direction:column;">
+          <h2 style="font-family:'STIX Two Text',serif; font-weight:700; font-size:24px; margin:0 0 24px;">Contact details</h2>
+          <div style="display:flex; align-items:flex-start; gap:14px; padding:16px 0; border-top:1px solid #CDC7C2;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7A4070" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none; margin-top:2px;"><path d="M3 6h18v12H3z"></path><path d="M3 7l9 6 9-6"></path></svg>
+            <div><div style="font-size:12px; letter-spacing:.04em; text-transform:uppercase; color:#514934; margin-bottom:2px;">Email</div><a href="mailto:hello@repeat-soilsolutions.co.uk" style="font-size:15.5px; font-weight:600; color:#2B201C; text-decoration:none;">hello@repeat-soilsolutions.co.uk</a></div>
+          </div>
+          <div style="display:flex; align-items:flex-start; gap:14px; padding:16px 0; border-top:1px solid #CDC7C2;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7A4070" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none; margin-top:2px;"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg>
+            <div><div style="font-size:12px; letter-spacing:.04em; text-transform:uppercase; color:#514934; margin-bottom:2px;">Phone</div><a href="tel:+441573555142" style="font-size:15.5px; font-weight:600; color:#2B201C; text-decoration:none;">+44 (0)1573 555 142</a></div>
+          </div>
+          <div style="display:flex; align-items:flex-start; gap:14px; padding:16px 0; border-top:1px solid #CDC7C2; border-bottom:1px solid #CDC7C2;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7A4070" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none; margin-top:2px;"><path d="M12 21c5-5 8-8.5 8-12a8 8 0 0 0-16 0c0 3.5 3 7 8 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg>
+            <div><div style="font-size:12px; letter-spacing:.04em; text-transform:uppercase; color:#514934; margin-bottom:2px;">Address</div><div style="font-size:15px; color:#2B201C; line-height:1.5;">RePeat Soil Solutions<br>Unit 4, Borders Business Park<br>Kelso, Scottish Borders, TD5 0EA</div></div>
+          </div>
+          <div style="display:flex; gap:12px; margin-top:24px;">
+            <a href="#" onClick="{{ noop }}" style="width:42px; height:42px; border-radius:50%; border:1px solid #CDC7C2; display:grid; place-items:center; color:#2B201C; text-decoration:none;" style-hover="background:#7A4070; color:#fff; border-color:#7A4070;"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM3 8.5h3.9V21H3zM9.5 8.5h3.7v1.7h.05c.5-.95 1.8-1.95 3.7-1.95 4 0 4.7 2.6 4.7 6V21H21.6v-5.6c0-1.34 0-3-1.9-3s-2.2 1.4-2.2 2.9V21H9.5z"></path></svg></a>
+            <a href="#" onClick="{{ noop }}" style="width:42px; height:42px; border-radius:50%; border:1px solid #CDC7C2; display:grid; place-items:center; color:#2B201C; text-decoration:none;" style-hover="background:#7A4070; color:#fff; border-color:#7A4070;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"></circle></svg></a>
+            <a href="#" onClick="{{ noop }}" style="width:42px; height:42px; border-radius:50%; border:1px solid #CDC7C2; display:grid; place-items:center; color:#2B201C; text-decoration:none;" style-hover="background:#7A4070; color:#fff; border-color:#7A4070;"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V5h-3c-2.2 0-4 1.8-4 4v2H7v4h3v6h4v-6h3l1-4h-4V9c0-.55.45-1 1-1z"></path></svg></a>
+          </div>
+          <div style="margin-top:26px; flex:1; min-height:220px; border-radius:10px; overflow:hidden; border:1px solid #E0D9CF; background-image:url(assets/greenhouse-wide.webp); background-size:cover; background-position:center; position:relative;">
+            <div style="position:absolute; inset:0; background:rgba(43,32,28,.28); display:grid; place-items:center;"><span style="font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#fff; background:rgba(43,32,28,.5); padding:8px 16px; border-radius:30px;">Map placeholder</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <!-- ============ FOOTER ============ -->
+  <footer style="background:#211712; padding:clamp(48px,7vh,72px) clamp(20px,5vw,48px) 0;">
+    <div style="max-width:1180px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:40px; padding-bottom:48px;">
+      <div>
+        <div style="font-size:26px; margin-bottom:18px;"><dc-import name="Logo" tone="light" hint-size="150px,46px"></dc-import></div>
+        <p style="font-family:'STIX Two Text',serif; font-style:italic; font-size:16px; color:#C0B09F; margin:0 0 22px; max-width:240px; line-height:1.5;">For healthy plants. For a thriving planet.</p>
+        <div style="display:flex; gap:10px;">
+          <a href="#" onClick="{{ noop }}" style="width:38px; height:38px; border-radius:50%; border:1px solid rgba(240,236,230,.25); display:grid; place-items:center; color:#F0ECE6; text-decoration:none;" style-hover="background:#7A4070; border-color:#7A4070;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM3 8.5h3.9V21H3zM9.5 8.5h3.7v1.7h.05c.5-.95 1.8-1.95 3.7-1.95 4 0 4.7 2.6 4.7 6V21H21.6v-5.6c0-1.34 0-3-1.9-3s-2.2 1.4-2.2 2.9V21H9.5z"></path></svg></a>
+          <a href="#" onClick="{{ noop }}" style="width:38px; height:38px; border-radius:50%; border:1px solid rgba(240,236,230,.25); display:grid; place-items:center; color:#F0ECE6; text-decoration:none;" style-hover="background:#7A4070; border-color:#7A4070;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"></circle></svg></a>
+          <a href="#" onClick="{{ noop }}" style="width:38px; height:38px; border-radius:50%; border:1px solid rgba(240,236,230,.25); display:grid; place-items:center; color:#F0ECE6; text-decoration:none;" style-hover="background:#7A4070; border-color:#7A4070;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V5h-3c-2.2 0-4 1.8-4 4v2H7v4h3v6h4v-6h3l1-4h-4V9c0-.55.45-1 1-1z"></path></svg></a>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#8a7d6e; margin-bottom:18px;">Explore</div>
+        <a onClick="{{ goProducts }}" style="cursor:pointer; display:block; font-size:15px; color:#F0ECE6; padding:7px 0;">Products</a>
+        <a onClick="{{ goShop }}" style="cursor:pointer; display:block; font-size:15px; color:#F0ECE6; padding:7px 0;">Shop</a>
+        <a onClick="{{ goTrade }}" style="cursor:pointer; display:block; font-size:15px; color:#F0ECE6; padding:7px 0;">Trade</a>
+        <a onClick="{{ goContact }}" style="cursor:pointer; display:block; font-size:15px; color:#F0ECE6; padding:7px 0;">Contact</a>
+        <a href="#" onClick="{{ noop }}" style="display:block; font-size:15px; color:#F0ECE6; padding:7px 0;">Privacy Policy</a>
+        <a href="#" onClick="{{ noop }}" style="display:block; font-size:15px; color:#F0ECE6; padding:7px 0;">Terms &amp; Conditions</a>
+      </div>
+      <div>
+        <div style="font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#8a7d6e; margin-bottom:18px;">Get in touch</div>
+        <a href="mailto:hello@repeat-soilsolutions.co.uk" style="display:block; font-size:15px; color:#F0ECE6; padding:5px 0; text-decoration:none;">hello@repeat-soilsolutions.co.uk</a>
+        <a href="tel:+441573555142" style="display:block; font-size:15px; color:#F0ECE6; padding:5px 0; text-decoration:none;">+44 (0)1573 555 142</a>
+        <div style="font-size:14px; color:#C0B09F; padding:5px 0; line-height:1.5;">Unit 4, Borders Business Park<br>Kelso, Scottish Borders, TD5 0EA</div>
+      </div>
+      <div>
+        <div style="font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#8a7d6e; margin-bottom:18px;">Newsletter</div>
+        <p style="font-size:14px; color:#C0B09F; line-height:1.6; margin:0 0 16px;">Growing tips and product news, occasionally.</p>
+        <sc-if value="{{ newsletterSent }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:14px; color:#6D774E; font-weight:600;">Thanks — you&rsquo;re on the list.</div>
+        </sc-if>
+        <sc-if value="{{ newsletterForm }}" hint-placeholder-val="{{ true }}">
+        <form onSubmit="{{ submitNewsletter }}" style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input name="email" type="email" placeholder="Your email" style="flex:1; min-width:140px; padding:12px 13px; border:1px solid rgba(240,236,230,.25); border-radius:3px; font-family:inherit; font-size:14px; background:rgba(240,236,230,.06); color:#F0ECE6;">
+          <button type="submit" style="flex:none; font-size:13px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#211712; background:#F0ECE6; padding:12px 18px; border:none; border-radius:3px; cursor:pointer;">Join</button>
+        </form>
+        </sc-if>
+      </div>
+    </div>
+    <div style="max-width:1180px; margin:0 auto; border-top:1px solid rgba(240,236,230,.14); padding:24px 0 30px; display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center;">
+      <div style="font-size:13px; color:#8a7d6e;">© {{ year }} RePeat Soil Solutions Ltd · Registered in Scotland No. SC123456</div>
+      <div style="font-size:13px; color:#8a7d6e;">Regenerate. Restore. Repeat.</div>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;heroVariant&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;field&quot;,&quot;editorial&quot;],&quot;default&quot;:&quot;field&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = {
+    page: 'home', scrolled: false, wide: true, narrow: false,
+    menuOpen: false, cart: [], cartOpen: false, checkoutDone: false,
+    shopFilter: 'all', activeId: null, productOpen: false, howtoOpen: false, videoEnded: false, hoverMed: null,
+    tradeSent: false, contactSent: false, newsletterSent: false,
+    tradeErr: '', contactErr: ''
+  };
+
+  componentDidMount() {
+    this._sync = () => {
+      const w = window.innerWidth >= 860;
+      const s = window.scrollY > 40;
+      if (w !== this.state.wide || s !== this.state.scrolled)
+        this.setState({ wide: w, narrow: !w, scrolled: s });
+    };
+    this._sync();
+    window.addEventListener('scroll', this._sync, { passive: true });
+    window.addEventListener('resize', this._sync);
+  }
+
+  pollHero() {
+    if (this.state.videoEnded) { this._heroKicked = false; return; }
+    const v = document.getElementById('heroVideo');
+    if (v) {
+      if (!v._wired) { v._wired = true; v.muted = true; v.playsInline = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); v._t0 = Date.now(); }
+      const dms = (v.duration && isFinite(v.duration)) ? v.duration * 1000 + 1500 : 9000;
+      if (v.ended || (v.duration && v.currentTime >= v.duration - 0.15) || (v._t0 && Date.now() - v._t0 > dms)) {
+        this.setState({ videoEnded: true });
+        if (this.forceUpdate) this.forceUpdate();
+        this._heroKicked = false;
+        return;
+      }
+    }
+    setTimeout(() => this.pollHero(), 350);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this._sync);
+    window.removeEventListener('resize', this._sync);
+  }
+
+  go(page) {
+    this._heroPlayed = false;
+    this._revealsSet = false;
+    if (this._revealCheck) { window.removeEventListener('scroll', this._revealCheck); window.removeEventListener('resize', this._revealCheck); this._revealCheck = null; }
+    this.setState({ page, menuOpen: false, cartOpen: false, productOpen: false, scrolled: window.scrollY > 40 });
+    window.scrollTo(0, 0);
+  }
+
+  scrollTo(id) {
+    requestAnimationFrame(() => {
+      const el = document.getElementById(id);
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' });
+    });
+  }
+
+  products() {
+    const colors = { heather: '#7A4070', rhodo: '#A84080', bracken: '#6D774E' };
+    const names = { heather: 'Heather', rhodo: 'Rhododendrons', bracken: 'Bracken' };
+    const lorem = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.';
+    const make = (id, name, fam, size, price, img, blurb) => ({
+      id, name, family: fam, familyName: names[fam], color: colors[fam],
+      size, priceNum: price, price: price ? ('£' + price.toFixed(2)) : '',
+      img, blurb, desc: blurb + ' ' + lorem, soon: price == null, buyable: price != null
+    });
+    return [
+      make('h-compost', 'Heather Compost', 'heather', '20 L', 12.99, 'assets/pack-green-purple.webp', 'Peat-free, nutrient-rich compost for everyday potting and beds.'),
+      make('h-potting', 'Heather Potting Mix', 'heather', '20 L', 14.99, 'assets/hands-seedling.webp', 'A finer blend formulated for containers, baskets and houseplants.'),
+      make('h-raised', 'Heather Raised Bed Mix', 'heather', '40 L', 19.99, 'assets/nursery-trays.webp', 'A free-draining, structured mix for productive raised beds.'),
+      make('h-improver', 'Heather Soil Improver', 'heather', '25 L', 16.99, 'assets/hands-soil.webp', 'Restore tired ground with a rich, regenerative conditioner.'),
+      make('h-multi', 'Heather Multipurpose', 'heather', '60 L', 24.99, 'assets/pack-white-heather.webp', 'Our largest bag — one versatile blend for the whole garden.'),
+      make('r-eric', 'Rhododendron Ericaceous Compost', 'rhodo', '20 L', null, 'assets/greenhouse.webp', 'An acid-friendly blend for rhododendrons, azaleas and camellias.'),
+      make('r-potting', 'Rhododendron Potting Mix', 'rhodo', '20 L', null, 'assets/greenhouse-wide.webp', 'Specialist potting media for ericaceous container growing.'),
+      make('b-compost', 'Bracken Field Compost', 'bracken', '50 L', null, 'assets/tractor-aerial.webp', 'Field-scale compost engineered for land and estate growing.'),
+      make('b-improver', 'Bracken Soil Improver', 'bracken', '50 L', null, 'assets/peat-plugs.webp', 'A regenerative soil improver for agricultural application.')
+    ];
+  }
+
+  addToCart(p) {
+    if (p.soon) return;
+    this.setState(s => {
+      const ex = s.cart.find(i => i.id === p.id);
+      const cart = ex
+        ? s.cart.map(i => i.id === p.id ? { ...i, qty: i.qty + 1 } : i)
+        : [...s.cart, { id: p.id, name: p.name, price: p.priceNum, priceStr: p.price, size: p.size, color: p.color, img: p.img, qty: 1 }];
+      return { cart, cartOpen: true, checkoutDone: false, productOpen: false };
+    });
+  }
+  changeQty(id, d) {
+    this.setState(s => ({ cart: s.cart.map(i => i.id === id ? { ...i, qty: i.qty + d } : i).filter(i => i.qty > 0) }));
+  }
+  removeItem(id) { this.setState(s => ({ cart: s.cart.filter(i => i.id !== id) })); }
+  checkout() { if (this.state.cart.length) this.setState({ checkoutDone: true, cart: [] }); }
+
+  openProduct(p) { this.setState({ activeId: p.id, productOpen: true, howtoOpen: false }); }
+
+  setupReveals() {
+    if (this._revealsSet) return;
+    this._revealsSet = true;
+    const animEl = (el) => {
+      if (el.getAttribute('data-revealed')) return;
+      el.setAttribute('data-revealed', '1');
+      const t = el.getAttribute('data-reveal');
+      let kf, opt;
+      if (t === 'foliage') { kf = [{ opacity: 0, transform: 'scale(.5)' }, { opacity: 0.97, transform: 'scale(1)' }]; opt = { duration: 1700, easing: 'cubic-bezier(.16,.84,.44,1)', fill: 'both' }; }
+      else if (t === 'line') { kf = [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }]; opt = { duration: 950, easing: 'cubic-bezier(.16,.84,.44,1)', fill: 'both' }; }
+      else if (t === 'line-v') { kf = [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }]; opt = { duration: 1500, easing: 'cubic-bezier(.16,.84,.44,1)', fill: 'both' }; }
+      else if (t === 'stem') { var sd = parseInt(el.getAttribute('data-delay') || '0', 10); kf = [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }]; opt = { duration: 1300, delay: sd, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'both' }; }
+      else if (t === 'draw') { var dd = parseInt(el.getAttribute('data-delay') || '0', 10); var du = parseInt(el.getAttribute('data-dur') || '900', 10); kf = [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }]; opt = { duration: du, delay: dd, easing: 'cubic-bezier(.45,.05,.2,1)', fill: 'both' }; }
+      else if (t === 'bag') { kf = [{ opacity: 0, transform: 'translateY(40px)' }, { opacity: 1, transform: 'translateY(0)' }]; opt = { duration: 1100, easing: 'cubic-bezier(.16,.84,.44,1)', fill: 'both' }; }
+      else { kf = [{ opacity: 0, transform: 'translateY(30px)' }, { opacity: 1, transform: 'translateY(0)' }]; opt = { duration: 900, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'both' }; }
+      try { el.animate(kf, opt); } catch (e) { el.style.opacity = (t === 'foliage' ? '0.97' : '1'); if (t === 'draw') { el.style.strokeDashoffset = '0'; } else { el.style.transform = (t === 'foliage' ? 'scale(1)' : (t === 'line' ? 'scaleX(1)' : ((t === 'line-v' || t === 'stem') ? 'scaleY(1)' : 'none'))); } }
+    };
+    const onScroll = () => {
+      const h = window.innerHeight || 800;
+      document.querySelectorAll('[data-reveal]:not([data-revealed])').forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.top < h * 0.85 && r.bottom > 0) animEl(el);
+      });
+    };
+    this._revealCheck = onScroll;
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    let n = 0;
+    const tick = () => { onScroll(); if (++n < 16) setTimeout(tick, 220); };
+    setTimeout(tick, 200);
+    document.addEventListener('mousemove', (e) => {
+      const g = document.getElementById('tradePlantLean');
+      if (!g) return;
+      const sec = g.closest('section');
+      if (!sec) return;
+      const r = sec.getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+      const dy = (e.clientY - (r.top + r.height * 0.7)) / (r.height);
+      const deg = Math.max(-7, Math.min(7, dx * 7));
+      const sc = Math.max(-2, Math.min(2, -dy * 3));
+      g.style.transform = 'rotate(' + deg.toFixed(2) + 'deg) translateY(' + sc.toFixed(1) + 'px)';
+    }, { passive: true });
+  }
+
+  setupFills() {
+    if (this._fillsSet) return;
+    this._fillsSet = true;
+    const SHRUNK = (c) => 'inset 0 0 0 0 ' + c + ', 0 0 0 0 rgba(0,0,0,0)';
+    const GROWN = (c) => 'inset 0 -4em 0 0 ' + c + ', 0 16px 30px rgba(0,0,0,.22)';
+    const set = (el, on) => {
+      if (!el._bc) el._bc = getComputedStyle(el).color;
+      const c = el.getAttribute('data-fill') || '#7A4070';
+      if (el._fa) el._fa.cancel();
+      el._fa = el.animate(on ? [{ boxShadow: SHRUNK(c) }, { boxShadow: GROWN(c) }] : [{ boxShadow: GROWN(c) }, { boxShadow: SHRUNK(c) }], { duration: on ? 440 : 320, easing: on ? 'cubic-bezier(.16,.84,.44,1)' : 'ease', fill: 'forwards' });
+      const tc = el.getAttribute('data-fill-text');
+      if (tc) { if (el._ca) el._ca.cancel(); el._ca = el.animate(on ? [{ color: el._bc }, { color: tc }] : [{ color: tc }, { color: el._bc }], { duration: on ? 440 : 320, fill: 'forwards' }); }
+      const svg = el.querySelector('svg');
+      if (svg) { if (svg._sa) svg._sa.cancel(); svg._sa = svg.animate(on ? [{ transform: 'translateX(0)' }, { transform: 'translateX(7px)' }] : [{ transform: 'translateX(7px)' }, { transform: 'translateX(0)' }], { duration: 380, easing: 'cubic-bezier(.16,.84,.44,1)', fill: 'forwards' }); }
+    };
+    document.addEventListener('mouseover', (e) => { const el = e.target.closest ? e.target.closest('[data-fill]') : null; if (el && !el.contains(e.relatedTarget)) set(el, true); }, true);
+    document.addEventListener('mouseout', (e) => { const el = e.target.closest ? e.target.closest('[data-fill]') : null; if (el && !el.contains(e.relatedTarget)) set(el, false); }, true);
+  }
+
+  wireVideo(el) {
+    if (el && !el._wired) {
+      el._wired = true;
+      el.muted = true; el.playsInline = true; el.setAttribute('playsinline', '');
+      const p = el.play(); if (p && p.catch) p.catch(() => {});
+      clearTimeout(this._vfb);
+      this._vfb = setTimeout(() => { if (!this.state.videoEnded) this.setState({ videoEnded: true }); }, 11000);
+    }
+  }
+
+  validEmail(v) { return /.+@.+\..+/.test(v || ''); }
+
+  submitTrade(e) {
+    e.preventDefault();
+    const f = e.target;
+    const g = n => (f.elements[n] ? f.elements[n].value.trim() : '');
+    if (!g('name') || !g('company') || !g('btype') || !g('email')) { this.setState({ tradeErr: 'Please complete all required fields.' }); return; }
+    if (!this.validEmail(g('email'))) { this.setState({ tradeErr: 'Please enter a valid email address.' }); return; }
+    if (!f.elements['gdpr'] || !f.elements['gdpr'].checked) { this.setState({ tradeErr: 'Please accept the consent statement to continue.' }); return; }
+    this.setState({ tradeSent: true, tradeErr: '' });
+  }
+  submitContact(e) {
+    e.preventDefault();
+    const f = e.target;
+    const g = n => (f.elements[n] ? f.elements[n].value.trim() : '');
+    if (!g('name') || !g('email') || !g('subject') || !g('message')) { this.setState({ contactErr: 'Please complete all required fields.' }); return; }
+    if (!this.validEmail(g('email'))) { this.setState({ contactErr: 'Please enter a valid email address.' }); return; }
+    if (!f.elements['gdpr'] || !f.elements['gdpr'].checked) { this.setState({ contactErr: 'Please accept the consent statement to continue.' }); return; }
+    this.setState({ contactSent: true, contactErr: '' });
+  }
+  submitNewsletter(e) { e.preventDefault(); this.setState({ newsletterSent: true }); }
+
+  renderVals() {
+    const st = this.state;
+    const page = st.page;
+    if (!this._fillsSet) this.setupFills();
+    if (!this._revealsSet) this.setupReveals();
+    if (page === 'home' && !this._heroPlayed) {
+      this._heroPlayed = true;
+      setTimeout(() => { const v = document.getElementById('heroVideo'); if (v) { v.muted = true; v.playsInline = true; const reveal = () => { try { if (v.currentTime < 0.55) v.currentTime = 0.6; } catch (e) {} v.style.opacity = '1'; }; if (v.readyState >= 2) reveal(); else v.addEventListener('loadeddata', reveal, { once: true }); const p = v.play(); if (p && p.catch) p.catch(() => {}); } }, 250);
+      this.setupReveals();
+    }
+    const navSolid = st.scrolled || page !== 'home';
+    const navStyle = {
+      position: 'fixed', top: 0, left: 0, right: 0, zIndex: 50,
+      transition: 'background .3s ease, box-shadow .3s ease, border-color .3s ease',
+      background: navSolid ? 'rgba(240,236,230,.94)' : 'transparent',
+      backdropFilter: navSolid ? 'saturate(140%) blur(8px)' : 'none',
+      WebkitBackdropFilter: navSolid ? 'saturate(140%) blur(8px)' : 'none',
+      borderBottom: navSolid ? '1px solid #CDC7C2' : '1px solid transparent',
+      boxShadow: navSolid ? '0 2px 18px rgba(43,32,28,.06)' : 'none'
+    };
+    const navColor = navSolid ? '#2B201C' : '#FFFFFF';
+    const navLogoTone = navSolid ? 'dark' : 'light';
+
+    const under = p => (page === p ? '#7A4070' : 'transparent');
+
+    const colors = { heather: '#7A4070', rhodo: '#A84080', bracken: '#6D774E' };
+    const families = [
+      { key: 'heather', name: 'Heather', color: colors.heather, anchor: 'fam-heather', sectionBg: '#F0ECE6', pack: 'assets/pack-green-purple.webp', circle: 'assets/peat-plugs.webp', panelTint: '#F3EFE8', stickyTop: '90px', soon: false },
+      { key: 'rhodo', name: 'Rhododendrons', color: colors.rhodo, anchor: 'fam-rhodo', sectionBg: '#E7E1D8', pack: 'assets/pack-white-heather.webp', circle: 'assets/greenhouse.webp', panelTint: '#F1ECE4', stickyTop: '170px', soon: true },
+      { key: 'bracken', name: 'Bracken', color: colors.bracken, anchor: 'fam-bracken', sectionBg: '#DED5C8', pack: 'assets/pack-green-purple.webp', circle: 'assets/peat-plugs.webp', panelTint: '#EFEAE0', stickyTop: '250px', soon: true }
+    ];
+    const segments = [
+      { seg: 'Consumer', items: ['Compost', 'Potting Mix', 'Raised Bed Mix'], sold: ['Garden Centres', 'Nurseries', 'Retail'], soldLine: 'Garden Centres · Nurseries · Retail' },
+      { seg: 'Commercial Growers', items: ['Plug Mix', 'Propagation Mix', 'Grow Media'], sold: ['Commercial Horticulture', 'Nurseries', 'Glasshouses'], soldLine: 'Commercial Horticulture · Nurseries · Glasshouses' },
+      { seg: 'Agriculture', items: ['Soil Improver', 'Pellet', 'Field Blends'], sold: ['Farmers Estates', 'Agriculture', 'Merchants'], soldLine: 'Farmers Estates · Agriculture · Merchants' }
+    ];
+    const noteL = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.';
+    const noteL2 = 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.';
+    const noteL3 = 'Sunt in culpa qui officia deserunt mollit anim id est laborum, sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium.';
+    const tradeSegs = [
+      { key: 'commercial', anchor: 'seg-commercial', fam: 'heather', stickyTop: '90px', title: 'Commercial Growers', tag: 'Nurseries · Glasshouses · Propagation', lines: ['Plug Mix', 'Propagation Mix', 'Grow Media'], note: noteL, note2: noteL2, note3: noteL3, img: 'assets/nursery-trays.webp', color: colors.heather, scroll: () => this.scrollTo('seg-commercial') },
+      { key: 'agri', anchor: 'seg-agri', fam: 'bracken', stickyTop: '166px', title: 'Agriculture', tag: 'Farmers Estates · Merchants · Field', lines: ['Soil Improver', 'Pellet', 'Field Blends'], note: noteL, note2: noteL2, note3: noteL3, img: 'assets/tractor-rear.webp', color: colors.bracken, scroll: () => this.scrollTo('seg-agri') },
+      { key: 'retail', anchor: 'seg-retail', fam: 'rhodo', stickyTop: '242px', title: 'Retail & Distribution', tag: 'Garden Centres · Wholesale · Buying Groups', lines: ['Consumer Range', 'Bulk Pallets', 'Own-Label'], note: noteL, note2: noteL2, note3: noteL3, img: 'assets/greenhouse-wide.webp', color: colors.rhodo, scroll: () => this.scrollTo('seg-retail') }
+    ];
+
+    const all = this.products();
+    const filtered = st.shopFilter === 'all' ? all : all.filter(p => p.family === st.shopFilter);
+    const fp = filtered.map(p => ({ ...p, add: () => this.addToCart(p), view: () => this.openProduct(p) }));
+
+    const cart = st.cart.map(i => ({ ...i, price: i.priceStr, inc: () => this.changeQty(i.id, 1), dec: () => this.changeQty(i.id, -1), remove: () => this.removeItem(i.id) }));
+    const cartCount = st.cart.reduce((a, i) => a + i.qty, 0);
+    const cartTotal = st.cart.reduce((a, i) => a + i.price * i.qty, 0).toFixed(2);
+
+    const fbtn = (k, c) => ({ c: st.shopFilter === k ? '#fff' : c, bg: st.shopFilter === k ? c : 'transparent' });
+    const fa = fbtn('all', '#2B201C'), fh = fbtn('heather', '#7A4070'), fr = fbtn('rhodo', '#A84080'), fb = fbtn('bracken', '#6D774E');
+
+    const active = all.find(p => p.id === st.activeId) || all[0];
+
+    return {
+      navStyle, navColor, navLogoTone,
+      wide: st.wide, narrow: st.narrow, menuOpen: st.menuOpen, cartOpen: st.cartOpen,
+      isHome: page === 'home', isProducts: page === 'products', isShop: page === 'shop', isTrade: page === 'trade', isContact: page === 'contact',
+      heroField: (this.props.heroVariant || 'field') === 'field',
+      heroEditorial: (this.props.heroVariant || 'field') === 'editorial',
+      heroVideoRef: (el) => this.wireVideo(el),
+      heroVideoEnded: () => this.setState({ videoEnded: true }),
+      heroProductStyle: {
+        position: 'absolute', right: 'clamp(8px,6vw,110px)', top: '45%', zIndex: 2, pointerEvents: 'none',
+        height: 'min(72vh,620px)', width: 'auto', maxWidth: '48vw', objectFit: 'contain',
+        filter: 'drop-shadow(0 30px 60px rgba(0,0,0,.55))',
+        opacity: st.videoEnded ? 1 : 0,
+        transform: st.videoEnded ? 'translateY(-50%) scale(1)' : 'translateY(-42%) scale(.92)',
+        transition: 'opacity 1.1s ease, transform 1.3s cubic-bezier(.16,.84,.44,1)'
+      },
+      heroGlowStyle: {
+        position: 'absolute', right: 'clamp(0px,9vw,150px)', top: '45%', zIndex: 1, pointerEvents: 'none',
+        width: 'min(58vh,500px)', height: 'min(58vh,500px)', transform: 'translateY(-50%)', borderRadius: '50%',
+        background: 'radial-gradient(circle, rgba(240,236,230,.22), transparent 65%)',
+        opacity: st.videoEnded ? 1 : 0, transition: 'opacity 1.4s ease'
+      },
+      pHome: under('home'), pProducts: under('products'), pShop: under('shop'), pTrade: under('trade'), pContact: under('contact'),
+      goHome: () => this.go('home'), goProducts: () => this.go('products'), goShop: () => this.go('shop'), goTrade: () => this.go('trade'), goContact: () => this.go('contact'),
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      toggleCart: () => this.setState(s => ({ cartOpen: !s.cartOpen, menuOpen: false })),
+      noop: (e) => { if (e && e.preventDefault) e.preventDefault(); },
+      stop: (e) => { if (e) e.stopPropagation(); },
+      medOnHeather: () => this.setState({ hoverMed: 'heather' }),
+      medOnRhodo: () => this.setState({ hoverMed: 'rhodo' }),
+      medOnBracken: () => this.setState({ hoverMed: 'bracken' }),
+      medOff: () => this.setState({ hoverMed: null }),
+      medHeatherColor: st.hoverMed === 'heather' ? '#9E6790' : '#FFFFFF',
+      medRhodoColor: st.hoverMed === 'rhodo' ? '#C065A0' : '#FFFFFF',
+      medBrackenColor: st.hoverMed === 'bracken' ? '#8B9665' : '#FFFFFF',
+      medHeatherScale: st.hoverMed === 'heather' ? 'scale(1.14)' : 'scale(1)',
+      medRhodoScale: st.hoverMed === 'rhodo' ? 'scale(1.14)' : 'scale(1)',
+      medBrackenScale: st.hoverMed === 'bracken' ? 'scale(1.14)' : 'scale(1)',
+      families, segments, tradeSegs,
+      scrollHeather: () => this.scrollTo('fam-heather'), scrollRhodo: () => this.scrollTo('fam-rhodo'), scrollBracken: () => this.scrollTo('fam-bracken'),
+      scrollTradeForm: () => this.scrollTo('trade-form'),
+      filteredProducts: fp,
+      filterAll: () => this.setState({ shopFilter: 'all' }), filterHeather: () => this.setState({ shopFilter: 'heather' }), filterRhodo: () => this.setState({ shopFilter: 'rhodo' }), filterBracken: () => this.setState({ shopFilter: 'bracken' }),
+      fAllC: fa.c, fAllBg: fa.bg, fHeatherC: fh.c, fHeatherBg: fh.bg, fRhodoC: fr.c, fRhodoBg: fr.bg, fBrackenC: fb.c, fBrackenBg: fb.bg,
+      cart, hasCart: cartCount > 0, cartEmpty: cartCount === 0 && !st.checkoutDone, cartCount, cartTotal, checkoutDone: st.checkoutDone,
+      checkout: () => this.checkout(),
+      productOpen: st.productOpen, closeProduct: () => this.setState({ productOpen: false }),
+      howtoOpen: st.howtoOpen, howtoSign: st.howtoOpen ? '−' : '+', toggleHowto: () => this.setState(s => ({ howtoOpen: !s.howtoOpen })),
+      activeName: active.name, activePrice: active.price, activeSize: active.size, activeDesc: active.desc, activeImg: active.img, activeColor: active.color, activeFamilyName: active.familyName,
+      addActive: () => this.addToCart(active),
+      tradeSent: st.tradeSent, tradeForm: !st.tradeSent, submitTrade: (e) => this.submitTrade(e), tradeErr: !!st.tradeErr, tradeErrMsg: st.tradeErr,
+      contactSent: st.contactSent, contactForm: !st.contactSent, submitContact: (e) => this.submitContact(e), contactErr: !!st.contactErr, contactErrMsg: st.contactErr,
+      newsletterSent: st.newsletterSent, newsletterForm: !st.newsletterSent, submitNewsletter: (e) => this.submitNewsletter(e),
+      year: new Date().getFullYear()
+    };
+  }
+}
+</script>
+</body>
+</html>

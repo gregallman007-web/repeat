@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<span style="position:relative; display:inline-grid; place-items:center; width:1em; height:1em; font-size:{{ fontSize }}; flex:none;">
+  <span style="position:absolute; inset:-0.16em; border:1.5px solid {{ baseColor }}; border-radius:50%; opacity:0.4; transition:border-color .4s ease;"></span>
+  <span style="position:absolute; inset:0; border:1.6px solid {{ baseColor }}; border-radius:50%; background:{{ fillColor }}; transition:border-color .4s ease;"></span>
+  <svg viewBox="0 0 48 48" fill="none" stroke="{{ baseColor }}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:0.56em; height:0.56em; position:relative; transition:stroke .4s ease;">
+    <sc-if value="{{ isHeather }}" hint-placeholder-val="{{ true }}">
+      <path d="M24 43 C24 31 23 22 24 12"></path>
+      <path d="M24 31 C20 28 18 25 17 20"></path>
+      <path d="M24 27 C28 24 30 21 31 16"></path>
+      <circle cx="24" cy="11" r="1.5"></circle><circle cx="22" cy="8.5" r="1.4"></circle><circle cx="26.2" cy="8.8" r="1.4"></circle>
+      <circle cx="16.5" cy="19" r="1.4"></circle><circle cx="14.5" cy="17.5" r="1.3"></circle>
+      <circle cx="31.2" cy="15" r="1.4"></circle><circle cx="33.2" cy="13.6" r="1.3"></circle>
+    </sc-if>
+    <sc-if value="{{ isRhodo }}" hint-placeholder-val="{{ true }}">
+      <path d="M24 43 L24 15"></path>
+      <path d="M24 25 C18 23 14 26 11.5 31 C18 32 22 30 24 25 Z"></path>
+      <path d="M24 21 C30 19 34 22 36.5 27 C30 28 26 26 24 21 Z"></path>
+      <path d="M24 16 C21 12 24 8 24 5.5 C24 8 27 12 24 16 Z"></path>
+    </sc-if>
+    <sc-if value="{{ isBracken }}" hint-placeholder-val="{{ true }}">
+      <path d="M24 44 L24 5"></path>
+      <path d="M24 39 L15 35"></path><path d="M24 39 L33 35"></path>
+      <path d="M24 32 L16 28.5"></path><path d="M24 32 L32 28.5"></path>
+      <path d="M24 25 L17.5 22"></path><path d="M24 25 L30.5 22"></path>
+      <path d="M24 18 L19 15.5"></path><path d="M24 18 L29 15.5"></path>
+      <path d="M24 11.5 L20.5 9.5"></path><path d="M24 11.5 L27.5 9.5"></path>
+    </sc-if>
+  </svg>
+</span>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:120,&quot;height&quot;:120},&quot;family&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;heather&quot;,&quot;rhodo&quot;,&quot;bracken&quot;],&quot;default&quot;:&quot;heather&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;onDark&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;hoverFx&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;inherit&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;tint&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;string&quot;},&quot;size&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:64,&quot;min&quot;:24,&quot;max&quot;:160,&quot;tsType&quot;:&quot;number&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const fam = this.props.family || 'heather';
+    const colors = { heather: '#7A4070', rhodo: '#A84080', bracken: '#6D774E' };
+    const c = colors[fam] || colors.heather;
+    const onDark = !!this.props.onDark;
+    const hoverFx = !!this.props.hoverFx;
+    const inh = !!this.props.inherit;
+    const s = this.props.size;
+    const base = this.props.tint || (inh ? 'inherit' : (onDark ? '#FFFFFF' : c));
+    return {
+      fontSize: (s == null ? 64 : s) + 'px',
+      isHeather: fam === 'heather',
+      isRhodo: fam === 'rhodo',
+      isBracken: fam === 'bracken',
+      baseColor: base,
+      hoverColor: hoverFx ? c : base,
+      hoverScale: hoverFx ? 'scale(1.1)' : 'none',
+      fillColor: onDark ? 'rgba(255,255,255,0.12)' : '#FFFFFF'
+    };
+  }
+}
+</script>
+</body>
+</html>
